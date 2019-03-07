@@ -1,10 +1,10 @@
 Starting the Emulator
 =====================
-*It should be noted, that the emulator is still under development. Eventhough games might work flawlessly now, be prepared, that saved games may be lost without any further notice.*
+*It should be noted, that the emulator is still under development. Even though games might work flawlessly now, be prepared that saved games may be lost without any notice.*
 
-CPython is no where fast enough to run the emulator (see [PyBoy.pdf](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf) about performance). It is therefore required to use PyPy.
+CPython is nowhere fast enough to run the emulator (see [PyBoy.pdf](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf) about performance). It is therefore required to use PyPy.
 
-The code has a few dependencies, but it should be fairly easy to get it up and running. The code is developed on macOS, but has been tested to run on Ubuntu 16.04 and Windows 10.
+The code has a few dependencies, but it should be fairly easy to get it up and running. The code is developed on macOS, but has been tested to run on Ubuntu 18.04 and Windows 10.
 
 macOS
 -----
@@ -14,7 +14,6 @@ When brew is installed, the depencencies can be installed with the following com
 
     brew update
     brew install git pypy sdl2 sdl2_gfx sdl2_image
-    brew link sdl2
 
     pip_pypy install -r requirements.txt
 
@@ -24,7 +23,7 @@ Ubuntu/Linux
 Ubuntu has some problems installing PyPy in parallel with the system version of CPython. Therefore, we will install the PyPy version of NumPy and PySDL2 in a virtualenv. First, however, we need to install some dependencies.
 
     sudo apt update
-    sudo apt install git pypy pypy-dev virtualenv libsdl2-dev libtiff5-dev libjpeg8-dev zlib1g-dev
+    sudo apt install git pypy pypy-dev virtualenv
 
 Now move to the project directory `PyBoy/` (or wherever you keep your virtual environments) and create the virtual environment:
 
@@ -46,7 +45,7 @@ Then download the latest Pypy 32-bit (64-bit pre-built isn't available). At the 
 
 * https://bitbucket.org/pypy/pypy/downloads/
 
-Unzip it, and place the contents somewhere like: `C:\pypy2\`.
+Unzip it and place the contents somewhere like: `C:\pypy2\`.
 
 Search from "Edit the system environment varibles" from the start menu. Add `C:\pypy2;` at the beginning of the value of the `Path` variable.
 
