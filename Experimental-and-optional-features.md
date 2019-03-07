@@ -1,4 +1,4 @@
-Experimental Game Windows
+Game Windows
 -------------------------
 
 PyBoy is bundled with several renderers, called "Game Windows". The recommended is `SDL2`, and its installation is described in the installation instructions above.
