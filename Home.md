@@ -11,6 +11,26 @@ If you've read the report and want more explicit details, have a look at the [Pa
 <img src="https://github.com/Baekalfen/PyBoy/raw/master/README/4.gif" width="320">
 </p>
 
+Contibutors
+===========
+
+Thanks to all the people, who have contributed to the project!
+
+Original Developers
+-------------------
+
+ * Asger Anders Lund Hansen - [AsgerLundHansen](https://github.com/AsgerLundHansen)
+ * Mads Ynddal - [baekalfen](https://github.com/Baekalfen)
+ * Troels Ynddal - [troelsy](https://github.com/troelsy)
+
+GitHub Contributors
+-------------------
+
+ * Kristian Sims - [krs013](https://github.com/krs013)
+ * Thomas Li Fredriksen - [thomafred](https://github.com/thomafred)
+ * Florian Katenbrink - [FKatenbrink](https://github.com/FKatenbrink)
+ * Liz - [stillinbeta](https://github.com/stillinbeta)
+
 License
 =======
 Creative Commons BY-NC-SA 4.0
