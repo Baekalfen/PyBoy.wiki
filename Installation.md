@@ -22,6 +22,13 @@ When brew is installed, the depencencies can be installed with the following com
     cd PyBoy/Source
     python3 -m pip install -r requirements.txt
 
+    make
+    make run
+
+You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
+
+    make
+    make install
 
 Ubuntu/Linux
 ------------
@@ -33,6 +40,13 @@ Ubuntu has some problems installing PyPy in parallel with the system version of 
     cd PyBoy/Source
     python3 -m pip install -r requirements.txt
 
+    make
+    make run
+
+You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
+
+    make
+    make install
 
 Windows
 -------
