@@ -1,8 +1,9 @@
-# PyBoy
+# PyBoy - Now in CPython!
 
 It is highly recommended to read the [report](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf) to get a light introduction to Game Boy emulation. The report is relevant, eventhough you want to contribute to another emulator, or create your own.
 
 If you've read the report and want more explicit details, have a look at the [Pan Docs](http://bgb.bircd.org/pandocs.htm).
+
 
 <p align="center">
 <img src="https://github.com/Baekalfen/PyBoy/raw/master/README/1.gif" width="320">
@@ -10,6 +11,15 @@ If you've read the report and want more explicit details, have a look at the [Pa
 <img src="https://github.com/Baekalfen/PyBoy/raw/master/README/3.gif" width="316">
 <img src="https://github.com/Baekalfen/PyBoy/raw/master/README/4.gif" width="320">
 </p>
+
+Installation
+============
+We have now moved away from PyPy, and PyBoy fully supports regular CPython, by the use of Cython. Performance has also increased dramatically.
+
+**To get started, look at the [installation instructions](https://github.com/Baekalfen/PyBoy/wiki/Installation)**
+
+At the Wiki page, you will also find out how to interface with PyBoy from your own project: [Wiki](https://github.com/Baekalfen/PyBoy/wiki).
+
 
 Contibutors
 ===========
@@ -30,6 +40,18 @@ GitHub Contributors
  * Thomas Li Fredriksen - [thomafred](https://github.com/thomafred)
  * Florian Katenbrink - [FKatenbrink](https://github.com/FKatenbrink)
  * Liz - [stillinbeta](https://github.com/stillinbeta)
+
+Contribute
+==========
+Any contribution is appreciated. The currently known errors are registered in the Issues tab. Feel free to take a swing at any one of them.
+
+For the more major features, there are four that you can give a try:
+* Sound
+* Color
+* Link Cable
+* Unit tests and/or test ROM
+
+If you want to implement something which is not on the list, feel free to do so anyway. If you want to merge it into our repo, then just send a pull request and we will have a look at it.
 
 License
 =======
