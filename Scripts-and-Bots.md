@@ -1,6 +1,6 @@
 PyBoy is loadable as an object in Python. This means, it can be initialized from another script, and be controlled and probed by the script. Take a look at `tetris_bot.py` for a crude "bot", which interacts with the game.
 
-Currently, 8 methods are exposed, which should allow for complete control of the Game Boy. Please open an issue here on GitHub, if other methods are needed.
+Currently, 10 methods are exposed, which should allow for complete control of the Game Boy. Please open an issue here on GitHub, if other methods are needed.
 
 The Methods are:
 1. __tick()__ Progresses the Game Boy ahead by one frame. _Open an issue if you need finer control._
