@@ -4,24 +4,24 @@ Currently, 8 methods are exposed, which should allow for complete control of the
 
 The Methods are:
 1. __tick()__ Progresses the Game Boy ahead by one frame. _Open an issue if you need finer control._
-2. __getScreenBuffer()__ Returns a reference to the NumPy matrix of the current image displayed on the screen. The format is 32-bit ARGB.
-3. __getMemoryValue(address)__ Returns the 8-bit value found at the address on the Game Boy.
-4. __setMemoryValue(address, value)__ Sets the 8-bit value at the address on the Game Boy.
-5. __sendInput(event_list)__ Sends a list of `WindowEvent`s to the Game Boy.
-6. __getMotherBoard()__ Returns a reference to the motherboard instance. This should be a last resort to get access to everything. _If you use this heavily, then open an issue, so it can be better supported._
-7. __getSprite(index)__ Returns a sprite object, which makes the OAM data more presentable. See the available methods in `Source/PyBoy/BotSupport/Sprite.py`.
-8. __getTileView(high)__ Returns a TileView object. If given the parameter `True` it will return a TileView for the 0x9C00-0x9FFF range, if the parameter is `False` it will provide a TileView for the 0x9800-0x9BFF range. The TileView has one method: get_tile(x, y), which returns the index of the tile.
-9. __getScreenPosition()__ Returns a tuple of (SCX, SCY). These coordinates define the offset in the TileView from where the top-left corner of the screen is place. Note that the TileView defines 256x256 pixels, but the screen can only show 160x144 pixels. When the offset is closer to the edge than 160x144 pixels, the screen will wrap around and render from the opposite site of the TileView (see 7.4 Viewport in the [report](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf)).
+2. __stop(save=True)__ Stops the Game Boy cleanly. Optional flag for saving the cartridge RAM. Default is `True`.
+3. __getScreenBuffer()__ Returns a reference to the NumPy matrix of the current image displayed on the screen. The format is 32-bit ARGB.
+4. __getScreenBufferFormat()__ Returns either `"RGBA"` or `"ARGB"` depending on the chosen `Window`.
+5. __getMemoryValue(address)__ Returns the 8-bit value found at the address on the Game Boy.
+6. __setMemoryValue(address, value)__ Sets the 8-bit value at the address on the Game Boy.
+7. __sendInput(event_list)__ Sends a list of `WindowEvent`s to the Game Boy.
+7. __getSprite(index)__ Returns a `Sprite` object, which makes the OAM data more presentable. See the available methods in `Source/PyBoy/BotSupport/Sprite.py`.
+9. __getTileView(high)__ Returns a `TileView` object. If given the parameter is `True`, it will return a `TileView` for the 0x9C00-0x9FFF range, if the parameter is `False` it will provide a `TileView` for the 0x9800-0x9BFF range. The `TileView` has one method: `get_tile(x, y)`, which returns the index of the tile in the tile buffer.
+10. __getScreenPosition()__ Returns a tuple of `(SCX, SCY)`. These coordinates define the offset in the `TileView` from where the top-left corner of the screen is place. Note that the `TileView` defines 256x256 pixels, but the screen can only show 160x144 pixels. When the offset is closer to the edge than 160x144 pixels, the screen will wrap around and render from the opposite site of the `TileView` (see 7.4 Viewport in the [report](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf)).
 
-I can recommend to use the TileView instead of the screenbuffer, as they contain the index of the tiles on the screen. It is much simpler to look at the 8-bit value instead of recognizing the equivalent 8x8 pixels on the screen. Same goes for the sprite memory between 0xFE00 and 0xFEA0.
+I can recommend to use the `TileView` instead of the screenbuffer, as they contain the index of the tiles on the screen. It is much simpler to look at the 8-bit value instead of recognizing the equivalent 8x8 pixels on the screen. Same goes for the sprite memory between 0xFE00 and 0xFEA0.
 
 To see more details about this the display and the Game boy, have a look at the "Display" part of the [report](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf), or refer to the [Pan Docs](http://bgb.bircd.org/pandocs.htm), which has clear-cut details about every conceivable topic.
 
 For inspiration, here is a short demonstration of fetching the screen buffer:
 
     >>>> import PyBoy
-    >>>> from PyBoy.GameWindow import SdlGameWindow as Window
-    >>>> pyboy = PyBoy.PyBoy(Window(), "ROMs/TestRom.gb")
+    >>>> pyboy = PyBoy.PyBoy("SDL2", 1, "ROMs/TestRom.gb")
     324714   DEBUG    SDL GameWindow initialization
     324807   DEBUG    Scale: x1 (160, 144)
     325017   INFO     Cartridge type: 0x13 - MBC3, SRAM, Battery
