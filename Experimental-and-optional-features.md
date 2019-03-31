@@ -22,6 +22,6 @@ These can be installed with `apt` or whatever package manager your distro uses.
 
 Install the module with `pip` (or `pip_pypy` on macOS):
 
-    pip install imageio
+    python3 -m pip install imageio
 
 PyBoy will detect whether `imageio` is present, and screen recording can be triggered with the `I` key.
