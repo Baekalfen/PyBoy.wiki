@@ -2,9 +2,13 @@ Starting the Emulator
 =====================
 *It should be noted, that the emulator is still under development. Even though games might work flawlessly now, be prepared that saved games may be lost without any notice.*
 
-CPython is nowhere fast enough to run the emulator (see [PyBoy.pdf](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf) about performance). It is therefore required to use PyPy.
+We have moved away from PyPy, as we can now outperform it with CPython and Cython! It requires you to compile PyBoy before using it, but it should be easy to do. PyBoy is still compatible with PyPy, if you prefer the JIT compiler.
 
-The code has a few dependencies, but it should be fairly easy to get it up and running. The code is developed on macOS, but has been tested to run on Ubuntu 18.04 and Windows 10.
+The code has a few dependencies, but it should be fairly easy to get it up and running. The code is developed on macOS, but has been tested to run on Ubuntu 18.04. Windows 10 should work, but hasn't been tested with Cython.
+
+The following instructions will install the basic setup. To access screen recording and the experimental `Window`s (renderers), you'll need to follow the [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
+
+We assume, that you have downloaded the repository already.
 
 macOS
 -----
@@ -13,9 +17,10 @@ The easiest way to get started, is to first install [brew](https://brew.sh).
 When brew is installed, the depencencies can be installed with the following commands in the terminal:
 
     brew update
-    brew install git pypy sdl2 sdl2_gfx sdl2_image
+    brew install python3 sdl2 sdl2_gfx sdl2_image
 
-    pip_pypy install -r requirements.txt
+    cd PyBoy/Source
+    python3 -m pip install -r requirements.txt
 
 
 Ubuntu/Linux
@@ -23,18 +28,17 @@ Ubuntu/Linux
 Ubuntu has some problems installing PyPy in parallel with the system version of CPython. Therefore, we will install the PyPy version of NumPy and PySDL2 in a virtualenv. First, however, we need to install some dependencies.
 
     sudo apt update
-    sudo apt install git pypy pypy-dev virtualenv
+    sudo apt install git python3 python3-pip python3-dev libsdl2-dev build-essential
 
-Now move to the project directory `PyBoy/` (or wherever you keep your virtual environments) and create the virtual environment:
-
-    virtualenv . -p $(which pypy)
-    source bin/activate
-
-    pip install -r Source/requirements.txt
+    cd PyBoy/Source
+    python3 -m pip install -r requirements.txt
 
 
 Windows
 -------
+
+**The following instructions are outdated, and will not work. But they are kept as inspiration, if someone wants to update them. They need to be updated to CPython 3.6 with Cython instead of PyPy for 2.7.**
+
 First, install Git, vcredist and VCForPython27:
 
 * https://git-scm.com/download/win
@@ -68,9 +72,9 @@ Setup and Run
 -------------
 Now, create a directory at `Source/ROMs` and place your ROMs in this directory -- which you of course dumped yourself with [PyBoyCartridge](https://github.com/Baekalfen/PyBoyCartridge)
 
-Then run `pypy main.py` from the `Source` directory and choose a ROM to start.
+Then run `python3 main.py` from the `Source` directory and choose a ROM to start.
 
-For more advanced use, you can use `pypy main.py [GameWindow] [ROM path]`. For example: `pypy main.py SDL2 ROMs/game.rom`. Currently, the GameWindows `SDL2` and `dummy` are supported. Use `SDL2` if you want to see the screen, and `dummy` if you want to run PyBoy headless.
+For more advanced use, you can use `python3 main.py [Window] [ROM path]`. For example: `pypy main.py SDL2 ROMs/game.rom`. Currently, the `Window`s `SDL2`, `OpenGL`, `scanline` and `dummy` are supported. Use `dummy`, if you want to run PyBoy headless. See more in the section for [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
 The Game Boy controls are as follows:
 
@@ -95,5 +99,3 @@ The other controls for the emulator:
 | Z            | Save state              |
 | X            | Load state              |
 | I            | Toggle screen recording |
-
-Note, that debug and save/load state might not be perfectly stable.
