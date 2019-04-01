@@ -32,7 +32,7 @@ You can also install `PyBoy` as a module on your system, so you can include it i
 
 Ubuntu/Linux
 ------------
-Ubuntu has some problems installing PyPy in parallel with the system version of CPython. Therefore, we will install the PyPy version of NumPy and PySDL2 in a virtualenv. First, however, we need to install some dependencies.
+Ubuntu's system version of Python is Python 2.7, so you can install the requirements for Python 3 without messing anything up. If you want to make a virtual environment, you will also need to install the `python3-venv` package.
 
     sudo apt update
     sudo apt install git python3 python3-pip python3-dev libsdl2-dev build-essential
