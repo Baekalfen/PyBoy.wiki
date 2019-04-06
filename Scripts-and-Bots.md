@@ -28,7 +28,7 @@ For inspiration, here is a short demonstration of fetching the screen buffer:
     325017   INFO     Cartridge size: 64 ROM banks of 16KB, 16 RAM banks of 8KB
     325021   INFO     RAM loaded.
 
-    >>>> pyboy.window.getScreenBuffer()
+    >>>> pyboy.getScreenBuffer()
     array([[4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
