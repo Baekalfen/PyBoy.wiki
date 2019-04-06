@@ -40,7 +40,7 @@ For inspiration, here is a short demonstration of fetching the screen buffer:
     ....     pyboy.tick()
     >>>> tv = pyboy.getTileView(True) # Get the TileView object for the window. Set False for the background.
     >>>> # The following prints out the indices of each tile in the window -- excluding sprites and the background!
-    >>>> print "\n".join(["".join([str(tv.get_tile(x,y)).ljust(4) for x in range(32)]) for y in range(32)])
+    >>>> print("\n".join(["".join([str(tv.get_tile(x,y)).ljust(4) for x in range(32)]) for y in range(32)]))
     1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
     1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
     1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
