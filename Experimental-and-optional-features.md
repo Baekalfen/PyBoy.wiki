@@ -9,6 +9,7 @@ The installations instructions here, will be sparse, as they are mostly for the 
 2. `scanline` : Instructions are the same as `SDL2`.
 3. `OpenGL` : Install OpenGL and FreeGLUT through the system's package manager. Install `pyopengl` and optionally `pyopengl-accelerate` through pip.
 4. `dummy` : No installation required.
+5. `headless` : Same as SDL2. Used for rendering to a buffer.
 
 
 Screen Recording
