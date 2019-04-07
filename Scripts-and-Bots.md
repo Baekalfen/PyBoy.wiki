@@ -20,16 +20,16 @@ To see more details about this the display and the Game boy, have a look at the 
 
 For inspiration, here is a short demonstration of fetching the screen buffer:
 
-    >>>> import PyBoy
-    >>>> # pyboy = PyBoy.PyBoy("headless", 1, "ROMs/TestRom.gb") # For unattended use, for example machine learning
-    >>>> pyboy = PyBoy.PyBoy("SDL2", 1, "ROMs/TestRom.gb")
+    >>> import PyBoy
+    >>> # pyboy = PyBoy.PyBoy("headless", 1, "ROMs/TestRom.gb") # For unattended use, for example machine learning
+    >>> pyboy = PyBoy.PyBoy("SDL2", 1, "ROMs/TestRom.gb")
     324714   DEBUG    SDL GameWindow initialization
     324807   DEBUG    Scale: x1 (160, 144)
     325017   INFO     Cartridge type: 0x13 - MBC3, SRAM, Battery
     325017   INFO     Cartridge size: 64 ROM banks of 16KB, 16 RAM banks of 8KB
     325021   INFO     RAM loaded.
 
-    >>>> pyboy.getScreenBuffer()
+    >>> pyboy.getScreenBuffer()
     array([[4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
@@ -37,11 +37,11 @@ For inspiration, here is a short demonstration of fetching the screen buffer:
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173],
            [4207173, 4207173, 4207173, ..., 4207173, 4207173, 4207173]], dtype=uint32)
-    >>>> for n in range(1000): # Move ahead the desired number of frames.
+    >>> for n in range(1000): # Move ahead the desired number of frames.
     ....     pyboy.tick()
-    >>>> tv = pyboy.getTileView(True) # Get the TileView object for the window. Set False for the background.
-    >>>> # The following prints out the indices of each tile in the window -- excluding sprites and the background!
-    >>>> print("\n".join(["".join([str(tv.get_tile(x,y)).ljust(4) for x in range(32)]) for y in range(32)]))
+    >>> tv = pyboy.getTileView(True) # Get the TileView object for the window. Set False for the background.
+    >>> # The following prints out the indices of each tile in the window -- excluding sprites and the background!
+    >>> print("\n".join(["".join([str(tv.get_tile(x,y)).ljust(4) for x in range(32)]) for y in range(32)]))
     1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
     1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
     1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
@@ -75,10 +75,10 @@ For inspiration, here is a short demonstration of fetching the screen buffer:
     127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
     127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
 
-    >>>> # For unattended use, the screen buffer can be displayed using the following:
-    >>>> from PIL import Image
-    >>>> img = Image.fromarray(np.asarray(pyboy.getScreenBuffer(), np.uint32).view(np.uint8).reshape(144,160,4)[:,:,:-1], 'RGB')
-    >>>> img.show()
+    >>> # For unattended use, the screen buffer can be displayed using the following:
+    >>> from PIL import Image
+    >>> img = Image.fromarray(np.asarray(pyboy.getScreenBuffer(), np.uint32).view(np.uint8).reshape(144,160,4)[:,:,:-1], 'RGB')
+    >>> img.show()
 
 If you ran the above code with the Pokemon Blue ROM loaded, you'll get something like the picture below. Notice the shape of Snorlax presented in the indices printed out above.
 
