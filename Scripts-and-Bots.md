@@ -21,6 +21,7 @@ To see more details about this the display and the Game boy, have a look at the 
 For inspiration, here is a short demonstration of fetching the screen buffer:
 
     >>>> import PyBoy
+    >>>> # pyboy = PyBoy.PyBoy("headless", 1, "ROMs/TestRom.gb") # For unattended use, for example machine learning
     >>>> pyboy = PyBoy.PyBoy("SDL2", 1, "ROMs/TestRom.gb")
     324714   DEBUG    SDL GameWindow initialization
     324807   DEBUG    Scale: x1 (160, 144)
@@ -73,6 +74,11 @@ For inspiration, here is a short demonstration of fetching the screen buffer:
     127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
     127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
     127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
+
+    >>>> # For unattended use, the screen buffer can be displayed using the following:
+    >>>> from PIL import Image
+    >>>> img = Image.fromarray(np.asarray(pyboy.getScreenBuffer(), np.uint32).view(np.uint8).reshape(144,160,4)[:,:,:-1], 'RGB')
+    >>>> img.show()
 
 If you ran the above code with the Pokemon Blue ROM loaded, you'll get something like the picture below. Notice the shape of Snorlax presented in the indices printed out above.
 
