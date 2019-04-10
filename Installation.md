@@ -17,7 +17,7 @@ The easiest way to get started, is to first install [brew](https://brew.sh).
 When brew is installed, the depencencies can be installed with the following commands in the terminal:
 
     brew update
-    brew install python3 sdl2 sdl2_gfx sdl2_image
+    brew install python3 sdl2
 
     cd PyBoy/Source
     python3 -m pip install -r requirements.txt
@@ -29,6 +29,8 @@ You can also install `PyBoy` as a module on your system, so you can include it i
 
     make
     make install
+
+Additional note: if you want to use the screen recorder in PyPy, you'll need to do `brew install libjpeg libtiff` as PyPy's version of `Pillow` links to those libraries externally.
 
 Ubuntu/Linux
 ------------
