@@ -20,9 +20,9 @@ To see more details about this the display and the Game boy, have a look at the 
 
 For inspiration, here is a short demonstration of fetching the screen buffer:
 
-    >>> import PyBoy
-    >>> # pyboy = PyBoy.PyBoy("headless", 1, "ROMs/TestRom.gb") # For unattended use, for example machine learning
-    >>> pyboy = PyBoy.PyBoy("SDL2", 1, "ROMs/TestRom.gb")
+    >>> from pyboy import PyBoy
+    >>> # pyboy = PyBoy("headless", 1, "ROMs/TestRom.gb") # For unattended use, for example machine learning
+    >>> pyboy = PyBoy("SDL2", 1, "ROMs/TestRom.gb")
     324714   DEBUG    SDL GameWindow initialization
     324807   DEBUG    Scale: x1 (160, 144)
     325017   INFO     Cartridge type: 0x13 - MBC3, SRAM, Battery
