@@ -37,7 +37,7 @@ Ubuntu/Linux
 Ubuntu's system version of Python is Python 2.7, so you can install the requirements for Python 3 without messing anything up. If you want to make a virtual environment, you will also need to install the `python3-venv` package.
 
     sudo apt update
-    sudo apt install git python3 python3-pip python3-dev libsdl2-dev build-essential
+    sudo apt install python3 python3-pip python3-dev libsdl2-dev build-essential
 
     cd PyBoy/Source
     python3 -m pip install -r requirements.txt
@@ -49,6 +49,37 @@ You can also install `PyBoy` as a module on your system, so you can include it i
 
     make
     make install
+
+Raspberry Pi/Raspbian
+---------------------
+The instructions for Raspbian are almost the same as the Ubuntu/Linux instructions above. The only difference, is the need to build SDL2 from source, and modify the CFLAGS accordingly.
+
+The instructions has been tested on a Raspberry Pi 3 model B+, running a default configuration of Raspbian Stretch Lite.
+
+To download, build and install the newest version of SDL2 (2.0.9 at the time of writing), run the following commands:
+
+    wget https://www.libsdl.org/release/SDL2-2.0.9.tar.gz
+    tar zxvf SDL2-2.0.9.tar.gz
+    cd SDL2-2.0.9 && mkdir build && cd build
+
+    ../configure --disable-pulseaudio --disable-esd --disable-video-mir --disable-video-wayland --disable-video-x11 --disable-video-opengl
+    make -j 4
+    sudo make install
+
+If everything went well, we are ready to build PyBoy. The Makefile doesn't currently support the SDL version we just build, but we can compile PyBoy with the following:
+
+    sudo apt update
+    sudo apt install python3 python3-pip python3-dev build-essential
+
+    cd PyBoy/Source
+    python3 -m pip install -r requirements.txt
+
+    export CFLAGS=$(sdl2-config --cflags —libs)
+    python3 setup.py build_ext --inplace -I$(python3 -c 'import numpy; print(numpy.get_include())')
+
+To start PyBoy, simply start the `main.py` file:
+
+    python3 main.py
 
 Windows
 -------
