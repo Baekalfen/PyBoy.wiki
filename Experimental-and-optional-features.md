@@ -11,6 +11,10 @@ The installations instructions here, will be sparse, as they are mostly for the 
 4. `dummy` : No installation required.
 5. `headless` : Same as SDL2. Used for rendering to a buffer.
 
+The `window` can be chosen via the arguments supplied to python. For example:
+
+    python3 main.py SDL2
+
 
 Screen Recording
 ----------------
