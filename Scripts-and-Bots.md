@@ -9,7 +9,7 @@ The Methods are:
 4. __getScreenBufferFormat()__ Returns either `"RGBA"` or `"ARGB"` depending on the chosen `Window`.
 5. __getMemoryValue(address)__ Returns the 8-bit value found at the address on the Game Boy.
 6. __setMemoryValue(address, value)__ Sets the 8-bit value at the address on the Game Boy.
-7. __sendInput(event)__ Sends a single `WindowEvent`s to the Game Boy.
+7. __sendInput(event)__ Sends a single `WindowEvent` to the Game Boy.
 7. __getSprite(index)__ Returns a `Sprite` object, which makes the OAM data more presentable. See the available methods in `Source/PyBoy/BotSupport/Sprite.py`.
 9. __getTileView(high)__ Returns a `TileView` object. If given the parameter is `True`, it will return a `TileView` for the 0x9C00-0x9FFF range, if the parameter is `False` it will provide a `TileView` for the 0x9800-0x9BFF range. The `TileView` has one method: `get_tile(x, y)`, which returns the index of the tile in the tile buffer.
 10. __getScreenPosition()__ Returns a tuple of `(SCX, SCY)`. These coordinates define the offset in the `TileView` from where the top-left corner of the screen is place. Note that the `TileView` defines 256x256 pixels, but the screen can only show 160x144 pixels. When the offset is closer to the edge than 160x144 pixels, the screen will wrap around and render from the opposite site of the `TileView` (see 7.4 Viewport in the [report](https://github.com/Baekalfen/PyBoy/raw/master/PyBoy.pdf)).
