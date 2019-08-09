@@ -77,6 +77,7 @@ For inspiration, here is a short demonstration of fetching the screen buffer:
 
     >>> # For unattended use, the screen buffer can be displayed using the following:
     >>> from PIL import Image
+    >>> import numpy as np
     >>> img = Image.fromarray(np.asarray(pyboy.getScreenBuffer(), np.uint32).view(np.uint8).reshape(144,160,4)[:,:,:-1], 'RGB')
     >>> img.show()
 
