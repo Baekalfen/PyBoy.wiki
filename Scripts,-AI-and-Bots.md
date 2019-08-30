@@ -22,7 +22,7 @@ tile_map = pyboy.get_window_tile_map() # Get the TileView object for the window.
 
 # The following prints out the indices of each tile in the window -- excluding sprites and the background!
 print(tile_map)
-# Tile Map Address: 0x9c00, High Tile Data: No
+# Tile Map Address: 0x9c00, Signed Tile Data: No
 #      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30  31
 # __________________________________________________________________________________________________________________________________
 # 0  | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
