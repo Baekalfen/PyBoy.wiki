@@ -8,7 +8,7 @@ The code has a few dependencies, but it should be fairly easy to get it up and r
 
 The following instructions will install the basic setup. To access screen recording and the experimental `Window`s (renderers), you'll need to follow the [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
-We assume, that you have downloaded the repository already.
+We assume that you have downloaded the repository already.
 
 macOS
 -----
@@ -81,7 +81,44 @@ To start PyBoy, simply start the `main.py` file:
 
     python3 main.py
 
-Windows
+Windows Cython on MSYS2 and mingw-w64
+--------------------------------------
+
+**These instructions are experimental and still being updated. The `windows-cython` branch is used for these instructions, but once the process is stable and tested the branch will be merge and this note will be removed.**
+
+1. Install `msys2-x86_64` from https://www.msys2.org, and run the MSYS2 terminal.
+
+2. Update the environment by running `pacman -Syu`, confirming, and closing the window when prompted.
+
+3. Open an MSYS2 MinGW 64-bit terminal and install the needed packages using the following command:
+```
+pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL2 mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python3-numpy mingw-w64-x86_64-python3-pillow
+```
+You may also install `git` by adding it to this command or separately running `pacman -S git`. Currently, `git` is required by the `Makefile` for `make clean` so for now this is a requirement.
+
+**Note:** MSYS2 creates a fake home folder at `C:\msys64\home\USERNAME` and will open new terminals in that directory. If you wish to navigate to your Windows filesystem, it can be found in the terminal as `/c/`, so `/c/Users/USERNAME/` is your Windows home folder. You can also just do everything in the MSYS2 home folder.
+
+**Also note:** If you wish to use a virtual environment, be sure to use the `--system-site-packages` flag when creating the virtual environment, e.g.: `python -m venv --system-site-packages pyboy-venv`. Activate the environment with `source pyboy-venv/bin/activate`. Also, `pip` will encourage you to update `pip`, which you can do with `pip install -U pip`, but this may report an error. The error can be ignored and the upgrade does succeed, but the old version of `pip` is left in `pyboy-venv/lib/python3.7/site-packages/` as two files renamed to `~ip` and `~ip-19.0.3.dist-info`, which can be deleted to prevent `pip` from warning you whenever it tries to parse them.
+
+4. If you haven't already, clone the repository:
+```
+git clone https://github.com/Baekalfen/PyBoy
+```
+
+5. Enter the `PyBoy/Source` directory and install the Python dependencies:
+```
+pip install -r requirements.txt
+```
+You may also try using `requirements-all.txt` but this is not necessary for building PyBoy, and is not tested for this environment.
+
+6. Build PyBoy:
+```
+make
+```
+
+[final note to follow]
+
+Windows PyPy (Outdated)
 -------
 
 **The following instructions are outdated, and will not work. But they are kept as inspiration, if someone wants to update them. They need to be updated to CPython 3.6 with Cython instead of PyPy for 2.7.**
