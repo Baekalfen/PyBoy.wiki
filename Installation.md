@@ -111,12 +111,9 @@ pip install -r requirements.txt
 ```
 You may also try using `requirements-all.txt` but this is not necessary for building PyBoy, and is not tested for this environment.
 
-6. Build PyBoy:
-```
-make
-```
+6. Build PyBoy with `make`, and optionally install it to your global (or virtual environment's) `site-packages` with `make install`.
 
-[final note to follow]
+Obviously, this may not be the best solution for someone seeking to build a project with PyBoy on a computer running Windows, where the rest of the project is in some established development environment like Visual Studio or PyCharm. This may not be compatible with Python installations created by other compilers or installed by other means. This is the best I (krs013) can do with a very limited familiarity with Windows, but hopefully it provides a starting point to anyone else seeking to develop with PyBoy, and allows us to make sure that the source and setup is at least somewhat Windows compatible. Please feel free to add or edit instructions where it may help, and if you have any questions I can be found on the Discord channel. --krs013, 10/2019
 
 Windows PyPy (Outdated)
 -------
