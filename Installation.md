@@ -84,8 +84,6 @@ To start PyBoy, simply start the `main.py` file:
 Windows Cython on MSYS2 and mingw-w64
 --------------------------------------
 
-**These instructions are experimental and still being updated. The `windows-cython` branch is used for these instructions, but once the process is stable and tested the branch will be merge and this note will be removed.**
-
 1. Install `msys2-x86_64` from https://www.msys2.org, and run the MSYS2 terminal.
 
 2. Update the environment by running `pacman -Syu`, confirming, and closing the window when prompted.
