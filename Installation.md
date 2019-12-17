@@ -1,20 +1,22 @@
 Starting the Emulator
 =====================
-*It should be noted, that the emulator is still under development. Even though games might work flawlessly now, be prepared that saved games may be lost without any notice.*
+*It should be noted that the emulator is still under development. Even though games might work flawlessly now, be warned that saved games may be lost without any notice.*
 
-We have moved away from PyPy, as we can now outperform it with CPython and Cython! It requires you to compile PyBoy before using it, but it should be easy to do. PyBoy is still compatible with PyPy, if you prefer the JIT compiler.
+We have moved away from PyPy, as we can now get better performance with CPython + Cython! You will have to compile PyBoy before using it, but it should be easy to do. PyBoy is still compatible with PyPy, if you prefer the JIT compiler.
 
-The code has a few dependencies, but it should be fairly easy to get it up and running. The code is developed on macOS, but has been tested to run on Ubuntu 18.04. Windows 10 should work, but hasn't been tested with Cython.
+The code has a few dependencies, but it should be fairly easy to get it up and running. The code is primarily developed on macOS, but also has been tested with Arch Linux (and usually Ubuntu 18.04). Windows 10 Cython support is underway (pending testing & merge) but might not be 100% stable yet.
 
 The following instructions will install the basic setup. To access screen recording and the experimental `Window`s (renderers), you'll need to follow the [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
 We assume that you have downloaded the repository already.
 
+**Note:** At the time of this writing (2019/12/17), there are some problems with the dependencies such that you might need a few libraries to install or run PyBoy that are not covered in the instructions. We're working to fix this in the library itself, and the instructions are tested when written, but be aware that this process is under construction. If you have any problems, please feel free to let us know or ask for help on the Discord channel!
+
 macOS
 -----
-The easiest way to get started, is to first install [brew](https://brew.sh).
+The easiest way to get started is to first install [brew](https://brew.sh).
 
-When brew is installed, the depencencies can be installed with the following commands in the terminal:
+When brew is installed, the dependencies can be installed with the following commands in the terminal:
 
     brew update
     brew install python3 sdl2
@@ -81,7 +83,26 @@ To start PyBoy, simply start the `main.py` file:
 
     python3 main.py
 
-Windows Cython on MSYS2 and mingw-w64
+Windows with Cython using Visual Studio Build Tools
+--------------------------------------
+
+**This is a new method and these instructions are still under construction and have not been tested.**
+
+**The changes needed for this method have not been merged yet, but can be found at https://github.com/krs013/PyBoy/tree/windows-native-workingcopy.**
+
+1. If you don't have Visual Studio installed, you will need at least to install the Visual Studio Build Tools (and maybe Windows 10 SDK?). More details to come.
+
+2. Download the SDL2 development libraries at https://www.libsdl.org/release/SDL2-devel-2.0.10-VC.zip and extract all the files. There is no canonical place for them in Windows 10 but you will need the location for the next step.
+
+3. Set an environment variable `PYSDL2_DLL_PATH` with the path to the folder containing the x86 version of `SDL2.dll`. This can either be done in the developer command prompt with `set PYSDL2_DLL_PATH=C:\path\to\SDL2-2.0.10\lib\x86` or in Window's System Properties.
+
+4. If you haven't yet, install Python 3, and optionally make a virtual environment. Then install the build requirements with `pip install -r Source\requirements.txt`.
+
+5. `cd` into the Source directory and run `python setup.py build_ext -i` to compile the Cython extensions.
+
+6. If you want, run `python setup.py install` to copy the module into your Python installation's `site-packages`. (Not tested yet).
+
+Windows with Cython on MSYS2 and mingw-w64
 --------------------------------------
 
 1. Install `msys2-x86_64` from https://www.msys2.org, and run the MSYS2 terminal.
@@ -111,7 +132,6 @@ You may also try using `requirements-all.txt` but this is not necessary for buil
 
 6. Build PyBoy with `make`, and optionally install it to your global (or virtual environment's) `site-packages` with `make install`.
 
-Obviously, this may not be the best solution for someone seeking to build a project with PyBoy on a computer running Windows, where the rest of the project is in some established development environment like Visual Studio or PyCharm. This may not be compatible with Python installations created by other compilers or installed by other means. This is the best I (krs013) can do with a very limited familiarity with Windows, but hopefully it provides a starting point to anyone else seeking to develop with PyBoy, and allows us to make sure that the source and setup is at least somewhat Windows compatible. Please feel free to add or edit instructions where it may help, and if you have any questions I can be found on the Discord channel. --krs013, 10/2019
 
 Windows PyPy (Outdated)
 -------
