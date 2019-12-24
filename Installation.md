@@ -10,27 +10,23 @@ The following instructions will install the basic setup. To access screen record
 
 We assume that you have downloaded the repository already.
 
-**Note:** At the time of this writing (2019/12/17), there are some problems with the dependencies such that you might need a few libraries to install or run PyBoy that are not covered in the instructions. We're working to fix this in the library itself, and the instructions are tested when written, but be aware that this process is under construction. If you have any problems, please feel free to let us know or ask for help on the Discord channel!
+**Note:** If you have any problems, please feel free to let us know or ask for help on the Discord channel! We try our best to keep the instructions up-to-date.
 
 macOS
 -----
 The easiest way to get started is to first install [brew](https://brew.sh).
 
-When brew is installed, the dependencies can be installed with the following commands in the terminal:
+When brew is installed, the dependencies can be installed with the following commands in the terminal. Assuming that you have cloned the git repo and navigated to the root-dir:
 
     brew update
     brew install python3 sdl2
 
-    cd PyBoy/Source
-    python3 -m pip install -r requirements.txt
-
-    make
-    make run
+    python3 -m pip install cython pysdl2 numpy Pillow
+    python3 setup.py build_ext --inplace
 
 You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
 
-    make
-    make install
+    python3 setup.py install build_ext
 
 Additional note: if you want to use the screen recorder in PyPy, you'll need to do `brew install libjpeg libtiff` as PyPy's version of `Pillow` links to those libraries externally.
 
@@ -41,16 +37,12 @@ Ubuntu's system version of Python is Python 2.7, so you can install the requirem
     sudo apt update
     sudo apt install python3 python3-pip python3-dev libsdl2-dev build-essential
 
-    cd PyBoy/Source
-    python3 -m pip install -r requirements.txt
-
-    make
-    make run
+    python3 -m pip install cython pysdl2 numpy Pillow
+    python3 setup.py build_ext --inplace
 
 You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
 
-    make
-    make install
+    python3 setup.py install build_ext
 
 Raspberry Pi/Raspbian
 ---------------------
@@ -73,15 +65,13 @@ If everything went well, we are ready to build PyBoy. The Makefile doesn't curre
     sudo apt update
     sudo apt install python3 python3-pip python3-dev build-essential
 
-    cd PyBoy/Source
-    python3 -m pip install -r requirements.txt
-
+    python3 -m pip install cython pysdl2 numpy Pillow
     export CFLAGS=$(sdl2-config --cflags —libs)
     python3 setup.py build_ext --inplace -I$(python3 -c 'import numpy; print(numpy.get_include())')
 
-To start PyBoy, simply start the `main.py` file:
+To start PyBoy, simply start the `pyboy` module:
 
-    python3 main.py
+    python3 -m pyboy
 
 Windows with Cython using Visual Studio Build Tools
 --------------------------------------
@@ -96,11 +86,11 @@ Windows with Cython using Visual Studio Build Tools
 
 3. Set an environment variable `PYSDL2_DLL_PATH` with the path to the folder containing the x86 version of `SDL2.dll`. This can either be done in the developer command prompt with `set PYSDL2_DLL_PATH=C:\path\to\SDL2-2.0.10\lib\x86` or in Window's System Properties.
 
-4. If you haven't yet, install Python 3, and optionally make a virtual environment. Then install the build requirements with `pip install -r Source\requirements.txt`.
+4. If you haven't yet, install Python 3, and optionally make a virtual environment. Then install the build requirements with `python3 -m pip install cython pysdl2 numpy Pillow `.
+   
+5. `cd` into the Source directory and run `python3 setup.py build_ext --inplace` to compile the Cython extensions.
 
-5. `cd` into the Source directory and run `python setup.py build_ext -i` to compile the Cython extensions.
-
-6. If you want, run `python setup.py install` to copy the module into your Python installation's `site-packages`. (Not tested yet).
+6. If you want, run `python3 setup.py install build_ext` to copy the module into your Python installation's `site-packages`. (Not tested yet).
 
 Windows with Cython on MSYS2 and mingw-w64
 --------------------------------------
@@ -126,11 +116,18 @@ git clone https://github.com/Baekalfen/PyBoy
 
 5. Enter the `PyBoy/Source` directory and install the Python dependencies:
 ```
-pip install -r requirements.txt
+python3 -m pip install cython pysdl2 numpy Pillow
 ```
-You may also try using `requirements-all.txt` but this is not necessary for building PyBoy, and is not tested for this environment.
 
-6. Build PyBoy with `make`, and optionally install it to your global (or virtual environment's) `site-packages` with `make install`.
+6. Build PyBoy with:
+```
+python3 setup.py build_ext --inplace
+```
+
+And optionally install it to your global (or virtual environment's) `site-packages` with:
+```
+python3 setup.py install build_ext
+```
 
 
 Windows PyPy (Outdated)
@@ -156,7 +153,7 @@ Start a Command Prompt and run the following:
 
     pypy -m ensurepip
     pypy -m pip install -U pip wheel
-    pypy -m pip install -r requirements.txt
+    pypy -m pip install cython pysdl2 numpy Pillow
 
 Download SDL2 Runtime Binaries for 32-bit Windows:
 
@@ -171,9 +168,9 @@ Setup and Run
 -------------
 Now, create a directory at `Source/ROMs` and place your ROMs in this directory -- which you of course dumped yourself with [PyBoyCartridge](https://github.com/Baekalfen/PyBoyCartridge)
 
-Then run `python3 main.py` from the `Source` directory and choose a ROM to start.
+Then run `python3 -m pyboy` from the `Source` directory and choose a ROM to start.
 
-For more advanced use, you can use `python3 main.py [Window] [ROM path]`. For example: `pypy main.py SDL2 ROMs/game.rom`. Currently, the `Window`s `SDL2`, `OpenGL`, `scanline` and `dummy` are supported. Use `dummy`, if you want to run PyBoy headless. See more in the section for [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
+For more advanced use, you can use `python3 -m pyboy [Window] [ROM path]`. For example: `pypy -m pyboy SDL2 ROMs/game.rom`. Currently, the `Window`s `SDL2`, `OpenGL`, `scanline` and `dummy` are supported. Use `dummy`, if you want to run PyBoy headless. See more in the section for [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
 The Game Boy controls are as follows:
 
