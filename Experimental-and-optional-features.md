@@ -13,7 +13,7 @@ The installations instructions here, will be sparse, as they are mostly for the 
 
 The `window` can be chosen via the arguments supplied to python. For example:
 
-    python3 main.py SDL2
+    python3 -m pyboy gamerom.gb --window SDL2
 
 
 Screen Recording
