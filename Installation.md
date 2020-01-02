@@ -141,13 +141,13 @@ python3 setup.py install build_ext
 ```
 
 
-Setup and Run
-=============
-Now, create a directory at `Source/ROMs` and place your ROMs in this directory -- which you of course dumped yourself with [PyBoyCartridge](https://github.com/Baekalfen/PyBoyCartridge)
+Starting PyBoy
+==============
+Now, find your ROM dumps, which you of course dumped yourself with [PyBoyCartridge](https://github.com/Baekalfen/PyBoyCartridge).
 
-Then run `python3 -m pyboy` from the `Source` directory and choose a ROM to start.
+Then run `python3 -m pyboy path/to/rom.gb` from the root directory of the PyBoy Git repo. If you chose to install PyBoy on your system, you can do `pyboy path/to/rom.gb` from any directory.
 
-For more advanced use, you can use `python3 -m pyboy [Window] [ROM path]`. For example: `pypy -m pyboy SDL2 ROMs/game.rom`. Currently, the `Window`s `SDL2`, `OpenGL`, `scanline` and `dummy` are supported. Use `dummy`, if you want to run PyBoy headless. See more in the section for [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
+For more advanced use, you can use `python3 -m pyboy -w [Window] [ROM path]`. For example: `python3 -m pyboy -w SDL2 ROMs/game.rom`. See more in the section [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
 The Game Boy controls are as follows:
 
@@ -172,3 +172,5 @@ The other controls for the emulator:
 | Z            | Save state              |
 | X            | Load state              |
 | I            | Toggle screen recording |
+| ,            | Rewind backwards        |
+| .            | Rewind forward          |
