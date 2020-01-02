@@ -179,3 +179,5 @@ The other controls for the emulator:
 | I            | Toggle screen recording |
 | ,            | Rewind backwards        |
 | .            | Rewind forward          |
+
+To enable rewind, see more in the section [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
