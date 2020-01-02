@@ -1,3 +1,10 @@
+Table of Contents
+=================
+
+ * [Starting the Emulator](#starting-the-emulator)
+ * [macOS](#macos)
+ * [macOS](#macos)
+
 Starting the Emulator
 =====================
 *It should be noted that the emulator is still under development. Even though games might work flawlessly now, be warned that saved games may be lost without any notice.*
