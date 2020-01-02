@@ -7,7 +7,7 @@ Table of Contents
  * [Raspberry Pi/Raspbian](#raspberry-piraspbian)
  * [Windows with Cython using Visual Studio Build Tools](#windows-with-cython-using-visual-studio-build-tools)
  * [Windows with Cython on MSYS2 and mingw-w64](#windows-with-cython-on-msys2-and-mingw-w64)
- * [Setup and Run](#setup-and-run)
+ * [Starting PyBoy](#Starting-PyBoy)
 
 Starting the Emulator
 =====================
