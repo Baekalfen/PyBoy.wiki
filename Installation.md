@@ -3,7 +3,11 @@ Table of Contents
 
  * [Starting the Emulator](#starting-the-emulator)
  * [macOS](#macos)
- * [macOS](#macos)
+ * [Ubuntu/Linux](#ubuntu-linux)
+ * [Raspberry Pi/Raspbian](#raspberry-pi-raspbian)
+ * [Windows with Cython using Visual Studio Build Tools](#windows-with-cython-using-visual-studio-build-tools)
+ * [Windows with Cython on MSYS2 and mingw-w64](#windows-with-cython-on-msys2-and-mingw-w64)
+ * [Setup and Run](#setup-and-run)
 
 Starting the Emulator
 =====================
@@ -20,7 +24,7 @@ We assume that you have downloaded the repository already.
 **Note:** If you have any problems, please feel free to let us know or ask for help on the Discord channel! We try our best to keep the instructions up-to-date.
 
 macOS
------
+=====
 The easiest way to get started is to first install [brew](https://brew.sh).
 
 When brew is installed, the dependencies can be installed with the following commands in the terminal. Assuming that you have cloned the git repo and navigated to the root-dir:
@@ -38,7 +42,7 @@ You can also install `PyBoy` as a module on your system, so you can include it i
 Additional note: if you want to use the screen recorder in PyPy, you'll need to do `brew install libjpeg libtiff` as PyPy's version of `Pillow` links to those libraries externally.
 
 Ubuntu/Linux
-------------
+============
 Ubuntu's system version of Python is Python 2.7, so you can install the requirements for Python 3 without messing anything up. If you want to make a virtual environment, you will also need to install the `python3-venv` package.
 
     sudo apt update
@@ -52,7 +56,7 @@ You can also install `PyBoy` as a module on your system, so you can include it i
     python3 setup.py install build_ext
 
 Raspberry Pi/Raspbian
----------------------
+=====================
 The instructions for Raspbian are almost the same as the Ubuntu/Linux instructions above. The only difference, is the need to build SDL2 from source, and modify the CFLAGS accordingly.
 
 The instructions has been tested on a Raspberry Pi 3 model B+, running a default configuration of Raspbian Stretch Lite.
@@ -81,7 +85,7 @@ To start PyBoy, simply start the `pyboy` module:
     python3 -m pyboy
 
 Windows with Cython using Visual Studio Build Tools
---------------------------------------
+===================================================
 
 **This is a new method and these instructions are still under construction and have not been tested.**
 
@@ -100,7 +104,7 @@ Windows with Cython using Visual Studio Build Tools
 6. If you want, run `python3 setup.py install build_ext` to copy the module into your Python installation's `site-packages`. (Not tested yet).
 
 Windows with Cython on MSYS2 and mingw-w64
---------------------------------------
+==========================================
 
 1. Install `msys2-x86_64` from https://www.msys2.org, and run the MSYS2 terminal.
 
@@ -137,42 +141,8 @@ python3 setup.py install build_ext
 ```
 
 
-Windows PyPy (Outdated)
--------
-
-**The following instructions are outdated, and will not work. But they are kept as inspiration, if someone wants to update them. They need to be updated to CPython 3.6 with Cython instead of PyPy for 2.7.**
-
-First, install Git, vcredist and VCForPython27:
-
-* https://git-scm.com/download/win
-* https://www.microsoft.com/en-us/download/details.aspx?id=5582
-* https://www.microsoft.com/en-us/download/details.aspx?id=44266
-
-Then download the latest Pypy 32-bit (64-bit pre-built isn't available). At the time of writing the newest version is `pypy2-v5.7.1-win32.zip`:
-
-* https://bitbucket.org/pypy/pypy/downloads/
-
-Unzip it and place the contents somewhere like: `C:\pypy2\`.
-
-Search from "Edit the system environment varibles" from the start menu. Add `C:\pypy2;` at the beginning of the value of the `Path` variable.
-
-Start a Command Prompt and run the following:
-
-    pypy -m ensurepip
-    pypy -m pip install -U pip wheel
-    pypy -m pip install cython pysdl2 numpy Pillow
-
-Download SDL2 Runtime Binaries for 32-bit Windows:
-
-* https://www.libsdl.org/download-2.0.php
-
-Place it somewhere you can locate it. I chose `C:\pypy2\SDL2.dll`. Then set the variable from the Command Prompt.
-
-    set PYSDL2_DLL_PATH=C:\pypy2\SDL2.dll
-
-
 Setup and Run
--------------
+=============
 Now, create a directory at `Source/ROMs` and place your ROMs in this directory -- which you of course dumped yourself with [PyBoyCartridge](https://github.com/Baekalfen/PyBoyCartridge)
 
 Then run `python3 -m pyboy` from the `Source` directory and choose a ROM to start.
