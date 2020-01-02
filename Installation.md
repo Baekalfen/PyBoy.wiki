@@ -3,8 +3,8 @@ Table of Contents
 
  * [Starting the Emulator](#starting-the-emulator)
  * [macOS](#macos)
- * [Ubuntu/Linux](#ubuntu-linux)
- * [Raspberry Pi/Raspbian](#raspberry-pi-raspbian)
+ * [Ubuntu/Linux](#ubuntulinux)
+ * [Raspberry Pi/Raspbian](#raspberry-piraspbian)
  * [Windows with Cython using Visual Studio Build Tools](#windows-with-cython-using-visual-studio-build-tools)
  * [Windows with Cython on MSYS2 and mingw-w64](#windows-with-cython-on-msys2-and-mingw-w64)
  * [Setup and Run](#setup-and-run)
