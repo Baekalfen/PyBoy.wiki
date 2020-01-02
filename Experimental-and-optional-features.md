@@ -30,3 +30,13 @@ Install the module with `pip` (or `pip_pypy` on macOS):
     python3 -m pip install imageio
 
 PyBoy will detect whether `imageio` is present, and screen recording can be triggered with the `I` key.
+
+
+Rewind Time
+----------------
+
+By providing the `--rewind` flag when starting PyBoy, you'll be able to pause the emulation, and rewind the game (for example before you lost the game).
+
+<p align="center">
+<img src="https://github.com/Baekalfen/PyBoy/raw/master/README/5.gif" width="320">
+</p>
