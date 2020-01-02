@@ -1,16 +1,16 @@
 Table of Contents
 =================
 
- * [Starting the Emulator](#starting-the-emulator)
+ * [Introduction](#introduction)
  * [macOS](#macos)
  * [Ubuntu/Linux](#ubuntulinux)
  * [Raspberry Pi/Raspbian](#raspberry-piraspbian)
  * [Windows with Cython using Visual Studio Build Tools](#windows-with-cython-using-visual-studio-build-tools)
  * [Windows with Cython on MSYS2 and mingw-w64](#windows-with-cython-on-msys2-and-mingw-w64)
- * [Starting PyBoy](#Starting-PyBoy)
+ * [Starting PyBoy](#starting-pyboy)
 
-Starting the Emulator
-=====================
+Introduction
+============
 *It should be noted that the emulator is still under development. Even though games might work flawlessly now, be warned that saved games may be lost without any notice.*
 
 We have moved away from PyPy, as we can now get better performance with CPython + Cython! You will have to compile PyBoy before using it, but it should be easy to do. PyBoy is still compatible with PyPy, if you prefer the JIT compiler.
@@ -41,6 +41,8 @@ You can also install `PyBoy` as a module on your system, so you can include it i
 
 Additional note: if you want to use the screen recorder in PyPy, you'll need to do `brew install libjpeg libtiff` as PyPy's version of `Pillow` links to those libraries externally.
 
+You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
+
 Ubuntu/Linux
 ============
 Ubuntu's system version of Python is Python 2.7, so you can install the requirements for Python 3 without messing anything up. If you want to make a virtual environment, you will also need to install the `python3-venv` package.
@@ -54,6 +56,8 @@ Ubuntu's system version of Python is Python 2.7, so you can install the requirem
 You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
 
     python3 setup.py install build_ext
+
+You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 Raspberry Pi/Raspbian
 =====================
@@ -80,9 +84,7 @@ If everything went well, we are ready to build PyBoy. The Makefile doesn't curre
     export CFLAGS=$(sdl2-config --cflags —libs)
     python3 setup.py build_ext --inplace -I$(python3 -c 'import numpy; print(numpy.get_include())')
 
-To start PyBoy, simply start the `pyboy` module:
-
-    python3 -m pyboy
+You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 Windows with Cython using Visual Studio Build Tools
 ===================================================
@@ -102,6 +104,8 @@ Windows with Cython using Visual Studio Build Tools
 5. `cd` into the Source directory and run `python3 setup.py build_ext --inplace` to compile the Cython extensions.
 
 6. If you want, run `python3 setup.py install build_ext` to copy the module into your Python installation's `site-packages`. (Not tested yet).
+
+You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 Windows with Cython on MSYS2 and mingw-w64
 ==========================================
@@ -140,6 +144,7 @@ And optionally install it to your global (or virtual environment's) `site-packag
 python3 setup.py install build_ext
 ```
 
+You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 Starting PyBoy
 ==============
