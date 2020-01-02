@@ -40,3 +40,12 @@ By providing the `--rewind` flag when starting PyBoy, you'll be able to pause th
 <p align="center">
 <img src="https://github.com/Baekalfen/PyBoy/raw/master/README/5.gif" width="320">
 </p>
+
+Debugging
+--------
+
+By providing the `--debug` flag when starting PyBoy, you'll be presented with multiple windows showing the inner workings of the graphics of PyBoy.
+
+<p align="center">
+<img src="https://github.com/Baekalfen/PyBoy/raw/master/README/DebugExample2.png">
+</p>
