@@ -25,7 +25,7 @@ If the `imageio` module is available, PyBoy can record video from the screen and
 
 These can be installed with `apt` or whatever package manager your distro uses.
 
-Install the module with `pip` (or `pip_pypy` on macOS):
+Install the module with `pip`:
 
     python3 -m pip install imageio
 
