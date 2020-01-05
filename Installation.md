@@ -37,7 +37,7 @@ When brew is installed, the dependencies can be installed with the following com
 
 You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
 
-    python3 setup.py install build_ext
+    python3 -m pip install .
 
 Additional note: if you want to use the screen recorder in PyPy, you'll need to do `brew install libjpeg libtiff` as PyPy's version of `Pillow` links to those libraries externally.
 
@@ -55,7 +55,7 @@ Ubuntu's system version of Python is Python 2.7, so you can install the requirem
 
 You can also install `PyBoy` as a module on your system, so you can include it in other projects using:
 
-    python3 setup.py install build_ext
+    python3 -m pip install .
 
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
@@ -103,7 +103,7 @@ Windows with Cython using Visual Studio Build Tools
    
 5. `cd` into the Source directory and run `python3 setup.py build_ext --inplace` to compile the Cython extensions.
 
-6. If you want, run `python3 setup.py install build_ext` to copy the module into your Python installation's `site-packages`. (Not tested yet).
+6. If you want, run `python3 -m pip install .` to copy the module into your Python installation's `site-packages`. (Not tested yet).
 
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
@@ -141,7 +141,7 @@ python3 setup.py build_ext --inplace
 
 And optionally install it to your global (or virtual environment's) `site-packages` with:
 ```
-python3 setup.py install build_ext
+python3 -m pip install .
 ```
 
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
