@@ -15,13 +15,13 @@ Introduction
 
 We have moved away from PyPy, as we can now get better performance with CPython + Cython! You will have to compile PyBoy before using it, but it should be easy to do. PyBoy is still compatible with PyPy, if you prefer the JIT compiler.
 
-The code has a few dependencies, but it should be fairly easy to get it up and running. The code is primarily developed on macOS, but also has been tested with Arch Linux (and usually Ubuntu 18.04). Windows 10 Cython support is underway (pending testing & merge) but might not be 100% stable yet.
+The code has a few dependencies, but it should be fairly easy to get it up and running. The code is primarily developed on macOS, but also has been tested with Windows 10 and Linux (usually Arch Linux and Ubuntu LTS).
 
 The following instructions will install the basic setup. To access screen recording and the experimental `Window`s (renderers), you'll need to follow the [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
-We assume that you have downloaded the repository already.
+We assume that you have downloaded the repository already. Currently, `make` commands will only work if the repository was cloned with `git` and not downloaded as a `.zip`, but `make` is not necessary for installation--it's just a convenience.
 
-**Note:** If you have any problems, please feel free to let us know or ask for help on the Discord channel! We try our best to keep the instructions up-to-date.
+**Note:** If you have any problems, please feel free to let us know or ask for help on the Discord channel! We try our best to keep the instructions up-to-date, but if something seems wrong or outdated please let us know.
 
 macOS
 =====
