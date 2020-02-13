@@ -89,21 +89,21 @@ You're now ready to play some games! Continue to [Starting PyBoy](#starting-pybo
 Windows with Cython using Visual Studio Build Tools
 ===================================================
 
-**This is a new method and these instructions are still under construction and have not been tested.**
+1. If you don't have Visual Studio installed, you will need at least to install the Visual Studio Build Tools. The installer can be found at https://visualstudio.microsoft.com/downloads/ under "Tools for Visual Studio 2019." When run, it will install a program onto your computer called "Visual Studio Installer" that allows you to install or uninstall various components of Visual Studio. Run it and check the box for "C++ build tools." This installation will take around 4.7 GB of space. If you already have Visual Studio installed, you may still have to install the C++ build tools.
 
-**The changes needed for this method have not been merged yet, but can be found at https://github.com/krs013/PyBoy/tree/windows-native-workingcopy.**
+2. If you haven't yet, install Python 3, and optionally make a virtual environment. 
 
-1. If you don't have Visual Studio installed, you will need at least to install the Visual Studio Build Tools (and maybe Windows 10 SDK?). More details to come.
+3. Download the SDL2 development libraries at https://www.libsdl.org/release/SDL2-devel-2.0.10-VC.zip and extract. Place the folder inside (SDL2-2.0.10) somewhere you can find it later. There is no canonical place for it in Windows 10 but you will need the location for the next step. For this tutorial we will assume it is placed in `C:\`.
 
-2. Download the SDL2 development libraries at https://www.libsdl.org/release/SDL2-devel-2.0.10-VC.zip and extract all the files. There is no canonical place for them in Windows 10 but you will need the location for the next step.
+4. Set an environment variable `PYSDL2_DLL_PATH` with the path to the folder containing the version of `SDL2.dll` that matches your Python installation: x86 for 32-bit Python, x64 for 64-bit Python. If you're unsure which you have, launch the Python interpreter and check for "32 bit" or "64 bit" in the string in square brackets on the first line (e.g., [MSC v.1916 64 bit (AMD64)]). You can set the environment variable temporarily in the developer command prompt with `set`, e.g. `set PYSDL2_DLL_PATH=C:\SDL2-2.0.10\lib\x86`, or persistently by clicking "Environment Variables..." on the Advanced tab in your computer's System Properties window.
 
-3. Set an environment variable `PYSDL2_DLL_PATH` with the path to the folder containing the x86 version of `SDL2.dll`. This can either be done in the developer command prompt with `set PYSDL2_DLL_PATH=C:\path\to\SDL2-2.0.10\lib\x86` or in Window's System Properties.
+5. Download the repository and `cd` into the PyBoy directory. The next step depends on what kind of installation you want.
 
-4. If you haven't yet, install Python 3, and optionally make a virtual environment. Then install the build requirements with `python3 -m pip install cython pysdl2 numpy Pillow `.
-   
-5. `cd` into the Source directory and run `python3 setup.py build_ext --inplace` to compile the Cython extensions.
+* If you want to use PyBoy anywhere on your computer as a library, run `pip3 install .`
 
-6. If you want, run `python3 -m pip install .` to copy the module into your Python installation's `site-packages`. (Not tested yet).
+* If you want to develop PyBoy without installing it, run `pip3 install -r requirements.txt` and `python3 setup.py build_ext --inplace`. You will have to run PyBoy from within the current directory.
+
+* If you want to install PyBoy but still be able to make changes to it on your system, try `pip3 install -e .`, which will make a link to the source directory for the installed version. This hasn't been tested a lot but it should work fine.
 
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
