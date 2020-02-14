@@ -15,7 +15,7 @@ Introduction
 
 We have moved away from PyPy, as we can now get better performance with CPython + Cython! You will have to compile PyBoy before using it, but it should be easy to do. PyBoy is still compatible with PyPy, if you prefer the JIT compiler.
 
-The code has a few dependencies, but it should be fairly easy to get it up and running. The code is primarily developed on macOS, but also has been tested with Windows 10 and Linux (usually Arch Linux and Ubuntu LTS).
+The code has a few dependencies, but it should be fairly easy to get it up and running. The code is primarily developed on macOS, but has also been tested on Windows 10 and Linux (Arch Linux and Ubuntu LTS).
 
 The following instructions will install the basic setup. To access screen recording and the experimental `Window`s (renderers), you'll need to follow the [experimental features](https://github.com/Baekalfen/PyBoy/wiki/Experimental-and-optional-features).
 
