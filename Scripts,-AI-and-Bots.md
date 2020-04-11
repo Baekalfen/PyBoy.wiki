@@ -1,80 +1,103 @@
-PyBoy is loadable as an object in Python. This means, it can be initialized from another script, and be controlled and probed by the script. Take a look at `tetris_bot.py` for a crude "bot", which interacts with the game.
+PyBoy is loadable as an object in Python. This means, it can be initialized from another script, and be controlled and probed by the script. Take a look at `gamewrapper_tetris.py` for a crude "bot", which interacts with the game.
 
 All external components can be found in the [PyBoy Documentation](https://baekalfen.github.io/PyBoy/index.html). If more features are needed, or if you find a bug, don't hesitate to make an issue here on GitHub, or write on our [Discord channel](https://discord.gg/Zrf2nyH).
 
 For Game Boy documentation in general, have a look at the [Pan Docs](http://bgb.bircd.org/pandocs.htm), which has clear-cut details about every conceivable topic.
 
-For inspiration, here is a short demonstration of reading data from the screen. The code can also be found in `interface_example.py`:
+For inspiration, here is a short demonstration of reading data from the screen. The code can also be found in `gamewrapper_mario.py`:
 
 ```
-from pprint import pprint
+import os
+import sys
 
-from pyboy import PyBoy
+from pyboy import PyBoy, WindowEvent
 
-# pyboy = PyBoy("ROMs/POKEMON BLUE.gb", window_type="headless") # For unattended use, for example machine learning
-pyboy = PyBoy("ROMs/POKEMON BLUE.gb")
+# Makes us able to import PyBoy from the directory below
+file_path = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, file_path + "/..")
+
+# Check if the ROM is given through argv
+if len(sys.argv) > 1:
+    filename = sys.argv[1]
+else:
+    print("Usage: python mario_boiler_plate.py [ROM file]")
+    exit(1)
+
+quiet = "--quiet" in sys.argv
+pyboy = PyBoy(filename, window_type="headless" if quiet else "SDL2", window_scale=3, debug=not quiet, game_wrapper=True)
 pyboy.set_emulation_speed(0)
+assert pyboy.cartridge_title() == "SUPER MARIOLAN"
 
-for n in range(1000): # Move ahead the desired number of frames.
+mario = pyboy.game_wrapper()
+mario.start_game()
+
+assert mario.score == 0
+assert mario.lives_left == 2
+assert mario.time_left == 400
+assert mario.world == (1, 1)
+assert mario.fitness == 0 # A built-in fitness score for AI development
+last_fitness = 0
+
+print(mario)
+
+pyboy.send_input(WindowEvent.PRESS_ARROW_RIGHT)
+for _ in range(1000):
+    assert mario.fitness >= last_fitness
+    last_fitness = mario.fitness
+
     pyboy.tick()
+    if mario.lives_left == 1:
+        assert last_fitness == 27700
+        assert mario.fitness == 17700 # Loosing a live, means 10.000 points in this fitness scoring
+        print(mario)
+        break
+else:
+    print("Mario didn't die?")
+    exit(2)
 
-tile_map = pyboy.get_window_tile_map() # Get the TileView object for the window.
+mario.reset_game()
+assert mario.lives_left == 2
 
-# The following prints out the indices of each tile in the window -- excluding sprites and the background!
-print(tile_map)
-# Tile Map Address: 0x9c00, Signed Tile Data: No
-#      0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18  19  20  21  22  23  24  25  26  27  28  29  30  31
-# __________________________________________________________________________________________________________________________________
-# 0  | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 1  | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 2  | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 3  | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 4  | 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
-# 5  | 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
-# 6  | 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
-# 7  | 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0
-# 8  | 0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   25  0   0   0   0   0   0   0   0   0   0   0   0   0
-# 9  | 0   0   0   0   0   0   0   0   0   0   0   0   0   2   6   11  16  20  26  0   0   0   0   0   0   0   0   0   0   0   0   0
-# 10 | 0   0   0   0   0   0   0   0   0   0   0   0   0   0   7   12  17  21  27  0   0   0   0   0   0   0   0   0   0   0   0   0
-# 11 | 0   0   0   0   0   0   0   0   0   0   0   0   0   3   8   13  18  22  28  0   0   0   0   0   0   0   0   0   0   0   0   0
-# 12 | 0   0   0   0   0   0   0   0   0   0   0   0   0   4   9   14  19  23  29  31  0   0   0   0   0   0   0   0   0   0   0   0
-# 13 | 0   0   0   0   0   0   0   0   0   0   0   0   0   5   10  15  1   24  30  32  0   0   0   0   0   0   0   0   0   0   0   0
-# 14 | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 15 | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 16 | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 17 | 1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1   1
-# 18 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 19 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 20 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 21 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 22 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 23 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 24 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 25 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 26 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 27 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 28 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 29 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 30 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-# 31 | 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127 127
-
-index_map = tile_map.get_tile_matrix()
-
-# Isolating the part with Snorlax -- The indexes are found in the print-out above
-pprint(list(tile_map[13:20, 8:14]))
-# [[0, 0, 0, 0, 0, 25, 0],
-#  [2, 6, 11, 16, 20, 26, 0],
-#  [0, 7, 12, 17, 21, 27, 0],
-#  [3, 8, 13, 18, 22, 28, 0],
-#  [4, 9, 14, 19, 23, 29, 31],
-#  [5, 10, 15, 1, 24, 30, 32]]
-
-# For unattended use, the screen buffer can be displayed using the following:
-pyboy.get_screen_image().show()
+pyboy.stop()
 ```
 
-If you ran the above code with the Pokemon Blue ROM loaded, you'll get something like the picture below. Notice the shape of Snorlax presented in the indices printed out above.
+If you ran the above code with the Super Mario Land ROM loaded, you'll get something like the picture and terminal print-out below. Notice the shape of Mario presented as the indices 0, 1, 16, and 17.
 
 <p align="center">
-<img src="https://github.com/Baekalfen/PyBoy/raw/master/README/DebugExample.png" width="640">
+<img src="https://github.com/Baekalfen/PyBoy/raw/master/README/mario_example.png" width="640">
 </p>
+
+
+```
+Super Mario Land: World 1-1
+Coins: 0
+lives_left: 2
+Score: 0
+Time left: 400
+Level progress: 251
+Fitness: 0
+Sprites on screen:
+Sprite [3]: Position: (35, 112), Shape: (8, 8), Tiles: (Tile: 0), On screen: True
+Sprite [4]: Position: (43, 112), Shape: (8, 8), Tiles: (Tile: 1), On screen: True
+Sprite [5]: Position: (35, 120), Shape: (8, 8), Tiles: (Tile: 16), On screen: True
+Sprite [6]: Position: (43, 120), Shape: (8, 8), Tiles: (Tile: 17), On screen: True
+Tiles on screen:
+     0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15  16  17  18  19
+____________________________________________________________________________________
+0  | 339 339 339 339 339 339 339 339 339 339 339 339 339 339 339 339 339 339 339 339
+1  | 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320 320
+2  | 300 300 300 300 300 300 300 300 300 300 300 300 321 322 321 322 323 300 300 300
+3  | 300 300 300 300 300 300 300 300 300 300 300 324 325 326 325 326 327 300 300 300
+4  | 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300
+5  | 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300
+6  | 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300 300
+7  | 300 300 300 300 300 300 300 300 310 350 300 300 300 300 300 300 300 300 300 300
+8  | 300 300 300 300 300 300 300 310 300 300 350 300 300 300 300 300 300 300 300 300
+9  | 300 300 300 300 300 129 310 300 300 300 300 350 300 300 300 300 300 300 300 300
+10 | 300 300 300 300 300 310 300 300 300 300 300 300 350 300 300 300 300 300 300 300
+11 | 300 300 310 350 310 300 300 300 300 306 307 300 300 350 300 300 300 300 300 300
+12 | 300 368 369 300 0   1   300 306 307 305 300 300 300 300 350 300 300 300 300 300
+13 | 310 370 371 300 16  17  300 305 300 305 300 300 300 300 300 350 300 300 300 300
+14 | 352 352 352 352 352 352 352 352 352 352 352 352 352 352 352 352 352 352 352 352
+15 | 353 353 353 353 353 353 353 353 353 353 353 353 353 353 353 353 353 353 353 353
+```
