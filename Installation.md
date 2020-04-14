@@ -78,18 +78,19 @@ You're now ready to play some games! Continue to [Starting PyBoy](#starting-pybo
 Windows 10 (64-bit)
 ===================================================
 
-First of you need to install Python 3. Press Windows+R and type `cmd`, then press enter. In the Command Prompt, type the following:
+First of you need to install Python 3. Press Start and find "Windows PowerShell", then press enter. In the PowerShell, type the following:
 
-    powershell -Command "(New-Object Net.WebClient).DownloadFile('https://www.python.org/ftp/python/3.7.6/python-3.7.6-amd64.exe', 'python-3.7.6-amd64.exe')"
+    (New-Object Net.WebClient).DownloadFile('https://www.python.org/ftp/python/3.7.6/python-3.7.6-amd64.exe', 'python-3.7.6-amd64.exe')
     python-3.7.6-amd64.exe /passive InstallAllUsers=1 PrependPath=1
 
-You may need to restart the Command Prompt before the `python` command is available.
+You may need to restart the PowerShell before the `python` command becomes available.
 
 Then we need to install SDL2. There is no canonical place for it in Windows 10 but you will need the location for the next step. For this tutorial we will place it in `C:\SDL2\`.
 
-    powershell -Command "(New-Object Net.WebClient).DownloadFile('https://www.libsdl.org/release/SDL2-devel-2.0.10-VC.zip', 'SDL2-devel-2.0.10-VC.zip')"
-    powershell -Command "Expand-Archive -Force 'SDL2-devel-2.0.10-VC.zip' C:\SDL2\"
+    (New-Object Net.WebClient).DownloadFile('https://www.libsdl.org/release/SDL2-devel-2.0.10-VC.zip', 'SDL2-devel-2.0.10-VC.zip')
+    Expand-Archive -Force 'SDL2-devel-2.0.10-VC.zip' C:\SDL2\
     setx PYSDL2_DLL_PATH C:\SDL2\SDL2-2.0.10\lib\x64
+    setx PATH "%PATH%;C:\SDL2\SDL2-2.0.10\lib\x64"
 
 Now, you can simply install from PyPi:
 
@@ -109,14 +110,14 @@ The installer can be found at https://visualstudio.microsoft.com/downloads/ unde
 Windows on MSYS2 and mingw-w64
 ==========================================
 
-Install `msys2-x86_64` from https://www.msys2.org:
+Press Start and find "Windows PowerShell", then press enter. Then install `msys2-x86_64` from https://www.msys2.org or type the lines below into the PowerShell:
 
-    powershell -Command "(New-Object Net.WebClient).DownloadFile('http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20190524.exe', 'msys2-x86_64-20190524.exe')"
+    (New-Object Net.WebClient).DownloadFile('http://repo.msys2.org/distrib/x86_64/msys2-x86_64-20190524.exe', 'msys2-x86_64-20190524.exe')
     msys2-x86_64-20190524.exe
 
-Close the terminal, if it opens automatically after installing.
+Close the MSYS2 terminal, if it opens automatically after installing.
 
-Press Start and search for "MSYS2 MinGW 64-bit". Type in the following to install the needed packages. You can close the window if prompted to, and continue with the next command.
+Press Start and search for "MSYS2 MinGW 64-bit". Type the following to install the needed packages. You can close the window if prompted to, and continue with the next command.
 
     pacman -Syu
     pacman -S make mingw-w64-x86_64-gcc mingw-w64-x86_64-SDL2 mingw-w64-x86_64-python3 mingw-w64-x86_64-python3-pip mingw-w64-x86_64-python3-numpy mingw-w64-x86_64-python3-pillow git
@@ -171,7 +172,9 @@ To enable rewind, see more in the section [experimental features](https://github
 
 Building from Source
 ====================
-If you want to build from source, follow the instructions above for your platform. Then type the following lines in your terminal.
+If you want to build from source, follow the instructions above for your platform, but don't do `pip install pyboy`. If PyBoy is already installed, make sure to uninstall it with `pip uninstall pyboy`. Run the uninstall more than once, to make sure you don't have multiple versions installed.
+
+Then type the following lines in your terminal.
 
     python3 -m pip install -r requirements.txt
     python3 setup.py build_ext --inplace
