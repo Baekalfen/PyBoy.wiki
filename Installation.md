@@ -85,7 +85,7 @@ First of you need to install Python 3. Press Start and find "Windows PowerShell"
 
 You may need to restart the PowerShell before the `python` command becomes available.
 
-Then we need to install SDL2. There is no canonical place for it in Windows 10 but you will need the location for the next step. For this tutorial we will place it in `C:\SDL2\`.
+Then you need to install SDL2. There is no canonical place for it in Windows 10 but you will need the location for the next step. For this tutorial we will place it in `C:\SDL2\`.
 
     (New-Object Net.WebClient).DownloadFile('https://www.libsdl.org/release/SDL2-devel-2.0.10-VC.zip', 'SDL2-devel-2.0.10-VC.zip')
     Expand-Archive -Force 'SDL2-devel-2.0.10-VC.zip' C:\SDL2\
@@ -94,7 +94,7 @@ Then we need to install SDL2. There is no canonical place for it in Windows 10 b
 
 Now, you can simply install from PyPi:
 
-    python -m pip install pyboy
+    python -m pip install --user pyboy
 
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
