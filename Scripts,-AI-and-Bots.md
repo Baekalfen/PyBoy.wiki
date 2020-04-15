@@ -6,7 +6,7 @@ For Game Boy documentation in general, have a look at the [Pan Docs](http://bgb.
 
 For inspiration, here is a short demonstration of reading data from the screen. The code can also be found in `gamewrapper_mario.py`:
 
-```
+```python
 import os
 import sys
 
