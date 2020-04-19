@@ -71,9 +71,6 @@ If the `pillow` package is available, PyBoy can record video from the screen and
 
     # Mac
     brew install libjpeg libtiff
-
-These can be installed with `apt` or whatever package manager your distro uses.
-
 Install the pillow package with `pip`:
 
     python3 -m pip install pillow
