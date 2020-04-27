@@ -81,6 +81,8 @@ You're now ready to play some games! Continue to [Starting PyBoy](#starting-pybo
 Windows 10 (64-bit)
 ===================================================
 
+__NOTE:__ Python 3.8 has introduced some changes to how DLLs are loaded. We are working on a fix, but currently only 3.6 and 3.7 are supported on Windows.
+
 First of you need to install Python 3. Press Start, search for "Windows PowerShell" and open it. In the PowerShell, type in the following, line by line:
 
     > (New-Object Net.WebClient).DownloadFile('https://www.python.org/ftp/python/3.7.6/python-3.7.6-amd64.exe', 'python-3.7.6-amd64.exe')
