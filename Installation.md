@@ -48,8 +48,21 @@ Now, you can simply install from PyPi:
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 
-Raspberry Pi (Raspbian)
+Raspbbery Pi (Raspberry Pi OS)
 =====================
+The instructions for Raspberry Pi OS are almost the same as the Ubuntu/Linux instructions above, but python3 is already installed in current versions, and an additional `libatlas` package is needed to make `numpy` work:
+
+    > sudo apt update
+    > sudo apt install libsdl2-dev libatlas-base-dev
+
+Thanks to the **piwheels** project, ARM-compatible wheels of PyBoy are available at https://www.piwheels.org/project/pyboy/, and by default `pip3` will use these wheels (if not, check `/etc/pip.conf` or see https://www.piwheels.org/faq.html).
+
+    > python3 -m pip install --upgrade pip
+    > python3 -m pip install pyboy
+
+(Outdated) Raspberry Pi (Raspbian)
+=====================
+*These instructions are no longer applicable to current Raspberry Pi software, but may be useful for alternate distros.*
 *We assume that you have downloaded the repository already.*
 
 The instructions for Raspbian are almost the same as the Ubuntu/Linux instructions above. The only difference, is the need to build SDL2 from source, and modify the CFLAGS accordingly.
