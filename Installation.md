@@ -4,7 +4,8 @@ Table of Contents
  * [Introduction](#introduction)
  * [macOS](#macos)
  * [Linux (Ubuntu)](#linux-ubuntu)
- * [Raspberry Pi (Raspbian)](#raspberry-pi-raspbian)
+ * [Raspberry Pi (Raspberry Pi OS)](#raspberry-pi-os)
+ * [Raspberry Pi (old version)](#raspberry-pi-raspbian)
  * [Windows 10 (64-bit)](#windows-10-64-bit)
  * [Windows on MSYS2 and mingw-w64](#windows-on-msys2-and-mingw-w64)
  * [Starting PyBoy](#starting-pyboy)
@@ -48,7 +49,7 @@ Now, you can simply install from PyPi:
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 
-Raspbbery Pi (Raspberry Pi OS)
+Raspberry Pi (Raspberry Pi OS)
 =====================
 The instructions for Raspberry Pi OS are almost the same as the Ubuntu/Linux instructions above, but python3 is already installed in current versions, and an additional `libatlas` package is needed to make `numpy` work:
 
