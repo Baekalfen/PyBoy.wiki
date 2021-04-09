@@ -31,6 +31,8 @@ Now, you can simply install from PyPi:
     > python3 -m pip install --upgrade pip
     > python3 -m pip install pyboy
 
+Note: If `pip` tries to build Pillow from source, you may get an error. `brew install jpeg` seems to fix this.
+
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
 
 
