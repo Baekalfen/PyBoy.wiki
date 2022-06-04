@@ -113,6 +113,8 @@ Then you need to install SDL2. There is no canonical place for it in Windows 10 
     > setx PYSDL2_DLL_PATH C:\SDL2\SDL2-2.0.10\lib\x64
     > setx PATH "%PATH%;C:\SDL2\SDL2-2.0.10\lib\x64"
 
+**Warning:** `setx` will truncate `PATH` to 1024 characters. If you have a very long `PATH`, you may want to make a backup or use `set` (no x) to change the variable for only the session to test it first. 
+
 Close and reopen the PowerShell to make the changes available. Now, you can simply install from PyPi:
 
     > python -m pip install --upgrade --user pip
