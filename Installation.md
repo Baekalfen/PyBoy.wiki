@@ -73,13 +73,23 @@ The installer can be found at https://visualstudio.microsoft.com/downloads/ unde
 Windows Subsystem for Linux
 ---------------------------
 
-PyBoy can be run from within a WSL environment. Some users report that WSL 2 provides the best compatibility for this, but it has been shown that a WSL 1 environment is sufficient when used with a X display server program like Xming or VcXsrv. Some notes from this process:
+With an updated WSL 2, PyBoy can run on compatible Linux subsystems. The minimal steps to do this are as follows:
+
+ * Update WSL to the latest version: `wsl --update`. There may be an extra step to upgrade from WSL 1 to WSL 2 if you have used WSL 1 before.
+ * If you haven't already, create the distribution, e.g. `wsl --install Ubuntu-22.04` and follow the prompts to create a user account.
+ * Update Linux packages, e.g. `sudo apt update && sudo apt upgrade`
+ * Install freeglut3: `sudo apt install freeglut3`
+ * Optionally, install `sudo apt python3.10-venv` and create and activate a virtual environment: `python3 -m venv pyboy-venv` and `source pyboy-venv/bin/activate`
+ * Install pyboy: `pip install pyboy`
+
+X forwarding for WSL 1
+----------------------
+
+It has been shown that a WSL 1 environment is sufficient when used with a X display server program like Xming or VcXsrv. Some notes from this process:
 
  * You will need to indicate that an X server is available by defining the `DISPLAY` environment variable. On WSL 1 `export DISPLAY=:0` seems to be sufficient, while on WSL 2 it seems the value must either be `export DISPLAY=$(hostname).local:0.0` or `export DISPLAY=<windows-host-local-IP-address>:0.0`.
- * Some OpenGL dependencies may be necessary even if using the SDL2 window, this is currently unclear
+ * `sudo apt install freeglut3` is still a requirement
  * When using Xming or VcXsrv it is necessary to `export LIBGL_ALWAYS_INDIRECT=1`
-
-It is unclear whether WSL 2 can run PyBoy graphically without an external X display server. If any users have success with this or can clarify, please update this article.
 
 Starting PyBoy
 ==============
