@@ -70,6 +70,16 @@ If you have to build from source, you will need to install the "Visual Studio Bu
 
 The installer can be found at https://visualstudio.microsoft.com/downloads/ under "Tools for Visual Studio 2019." When run, it will install a program onto your computer called "Visual Studio Installer" that allows you to install or uninstall various components of Visual Studio. Run it and make sure to check the box for "C++ build tools."
 
+Windows Subsystem for Linux
+---------------------------
+
+PyBoy can be run from within a WSL environment. Some users report that WSL 2 provides the best compatibility for this, but it has been shown that a WSL 1 environment is sufficient when used with a X display server program like Xming or VcXsrv. Some notes from this process:
+
+ * You will need to indicate that an X server is available by defining the `DISPLAY` environment variable. On WSL 1 `export DISPLAY=:0` seems to be sufficient, while on WSL 2 it seems the value must either be `export DISPLAY=$(hostname).local:0.0` or `export DISPLAY=<windows-host-local-IP-address>:0.0`.
+ * Some OpenGL dependencies may be necessary even if using the SDL2 window, this is currently unclear
+ * When using Xming or VcXsrv it is necessary to `export LIBGL_ALWAYS_INDIRECT=1`
+
+It is unclear whether WSL 2 can run PyBoy graphically without an external X display server. If any users have success with this or can clarify, please update this article.
 
 Starting PyBoy
 ==============
