@@ -54,11 +54,12 @@ You're now ready to play some games! Continue to [Starting PyBoy](#starting-pybo
 Windows (64-bit)
 ===================================================
 
-First of you need to install Python 3. Follow the link "Latest Python 3 Release - Python 3.x.x", and install it: [Python 3](https://www.python.org/downloads/windows/). At the time of writing, this is 3.10.8.
+First of you need to install Python 3. Follow the link "Latest Python 3 Release - Python 3.x.x", and install it: [Python 3](https://www.python.org/downloads/windows/). At the time of writing, this is 3.12.0.
 
 Open a PowerShell and simply install from PyPi:
 
     > py -m pip install --upgrade pip
+    > py -m pip install wheel setuptools
     > py -m pip install pyboy
 
 You're now ready to play some games! Continue to [Starting PyBoy](#starting-pyboy).
