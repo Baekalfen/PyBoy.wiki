@@ -79,7 +79,7 @@ With an updated WSL 2, PyBoy can run on compatible Linux subsystems. The minimal
  * Update WSL to the latest version: `wsl --update`. There may be an extra step to upgrade from WSL 1 to WSL 2 if you have used WSL 1 before.
  * If you haven't already, create the distribution, e.g. `wsl --install Ubuntu-22.04` and follow the prompts to create a user account.
  * Update Linux packages, e.g. `sudo apt update && sudo apt upgrade`
- * Install support libraries for video and sound: `sudo apt install freeglut3 libpulse0`
+ * Install support libraries for video and sound: `sudo apt install libgl1 libpulse0`
  * Optionally, install `sudo apt python3.10-venv` and create and activate a virtual environment: `python3 -m venv pyboy-venv` and `source pyboy-venv/bin/activate`
  * Install pyboy: `pip install pyboy`
 
