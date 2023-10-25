@@ -1,4 +1,4 @@
-PyBoy is loadable as an object in Python. This means, it can be initialized from another script, and be controlled and probed by the script. Take a look at `gamewrapper_tetris.py` for a crude "bot", which interacts with the game.
+PyBoy is loadable as an object in Python. This means, it can be initialized from another script, and be controlled and probed by the script. Take a look at `extras/examples/gamewrapper_tetris.py` for a crude "bot", which interacts with the game.
 
 All external components can be found in the [PyBoy Documentation](https://baekalfen.github.io/PyBoy/index.html). If more features are needed, or if you find a bug, don't hesitate to make an issue here on GitHub, or write on our [Discord channel](https://discord.gg/Zrf2nyH).
 
