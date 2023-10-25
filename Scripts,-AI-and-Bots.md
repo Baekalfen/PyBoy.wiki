@@ -4,7 +4,7 @@ All external components can be found in the [PyBoy Documentation](https://baekal
 
 For Game Boy documentation in general, have a look at the [Pan Docs](http://bgb.bircd.org/pandocs.htm), which has clear-cut details about every conceivable topic.
 
-For inspiration, here is a short demonstration of reading data from the screen. The code can also be found in `gamewrapper_mario.py`:
+For inspiration, here is a short demonstration of reading data from the screen. The code can also be found in `extras/examples/gamewrapper_mario.py`:
 
 ```python
 import os
