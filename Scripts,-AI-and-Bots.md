@@ -64,7 +64,7 @@ pyboy.stop()
 If you ran the above code with the Super Mario Land ROM loaded, you'll get something like the picture and terminal print-out below. Notice the shape of Mario presented as the indices 0, 1, 16, and 17.
 
 <p align="center">
-<img src="https://github.com/Baekalfen/PyBoy/raw/master/README/mario_example.png" width="640">
+<img src="https://github.com/Baekalfen/PyBoy/raw/master/extras/README/mario_example.png" width="640">
 </p>
 
 
