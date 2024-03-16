@@ -1,47 +1,27 @@
 You can always run `pyboy --help` to find an overview of available features and options:
 
-    $ python -m pyboy --help
-    usage: __main__.py [-h] [-b BOOTROM] [--profiling]
-                       [--log-level {ERROR,WARNING,INFO,DEBUG,DISABLE}]
-                       [--color-palette COLOR_PALETTE] [-l [LOADSTATE]]
-                       [-w {SDL2,OpenGL,headless,dummy}] [-s SCALE]
-                       [--disable-renderer] [-d] [--no-input] [--autopause]
-                       [--record-input] [--rewind] [--game-wrapper]
-                       ROM
+```sh
+$ python -m pyboy --help
+usage: __main__.py [-h] [-b BOOTROM_FILE] [--log-level {ERROR,WARNING,INFO,DEBUG,DISABLE}]
+                   [--color-palette COLOR_PALETTE] [--cgb-color-palette CGB_COLOR_PALETTE] [-l [LOADSTATE]]
+                   [-w {SDL2,OpenGL,null}] [-s SCALE] [--sound] [--no-renderer] [--dmg | --cgb] [-d]
+                   [--no-input] [--autopause] [--record-input] [--rewind] [--breakpoints BREAKPOINTS]
+                   ROM
 
-    PyBoy -- Game Boy emulator written in Python
+PyBoy -- Game Boy emulator written in Python
 
-    positional arguments:
-      ROM                   Path to a Game Boy compatible ROM file
+positional arguments:
+  ROM                   Path to a Game Boy compatible ROM file
 
-    optional arguments:
-      -h, --help            show this help message and exit
-      -b BOOTROM, --bootrom BOOTROM
-                            Path to a boot-ROM file
-      --profiling           Enable opcode profiling (internal use)
-      --log-level {ERROR,WARNING,INFO,DEBUG,DISABLE}
-                            Set logging level
-      --color-palette COLOR_PALETTE
-                            Four comma seperated, hexadecimal, RGB values for
-                            colors (i.e. "FFFFFF,999999,555555,000000")
-      -l [LOADSTATE], --loadstate [LOADSTATE]
-                            Load state from file. If filepath is specified, it
-                            will load the given path. Otherwise, it will
-                            automatically locate a saved state next to the ROM
-                            file.
-      -w {SDL2,OpenGL,headless,dummy}, --window-type {SDL2,OpenGL,headless,dummy}, --window {SDL2,OpenGL,headless,dummy}
-                            Specify window-type to use
-      -s SCALE, --scale SCALE
-                            The scaling multiplier for the window
-      --disable-renderer    Disables screen rendering for higher performance
-      -d, --debug           Enable emulator debugging mode
-      --no-input            Disable all user-input (mostly for autonomous testing)
-      --autopause           Enable auto-pausing when window looses focus
-      --record-input        Record user input and save to a file (internal use)
-      --rewind              Enable rewind function
-      --game-wrapper        Enable game wrapper for the current game
-
-    Warning: Features marked with (internal use) might be subject to change.
+options:
+  -h, --help            show this help message and exit
+  -b BOOTROM_FILE, --bootrom BOOTROM_FILE
+                        Path to a boot-ROM file
+  --log-level {ERROR,WARNING,INFO,DEBUG,DISABLE}
+                        Set logging level
+...
+Warning: Features marked with (internal use) might be subject to change.
+```
 
 
 Game Windows
@@ -53,8 +33,7 @@ The installations instructions here, will be sparse, as they are mostly for the 
 
 1. `SDL2` : Covered by the default installation.
 2. `OpenGL` : Install OpenGL and FreeGLUT through the system's package manager. Install `pyopengl` and optionally `pyopengl-accelerate` through pip.
-3. `dummy` : No installation required.
-4. `headless` : No installation required. Used for rendering to a buffer.
+3. `null` : No installation required. Doesn't show anything on the screen.
 
 The "window" can be chosen via the arguments supplied to Python. For example:
 

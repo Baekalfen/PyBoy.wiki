@@ -136,7 +136,7 @@ If you want to build from source, follow the instructions above for your platfor
 Then type the following lines in your terminal.
 
     > python3 -m pip install -r requirements.txt
-    > python3 setup.py build_ext --inplace
+    > make build
 
 You can also install PyBoy as a package on your system, so you can include it in other projects using:
 
