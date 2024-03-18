@@ -8,6 +8,7 @@ Changelog
 =========
 * A lot of general fixes
 * Improved documentation with examples
+* [`pyboy.tick()`](https://docs.pyboy.dk/#pyboy.PyBoy.tick) returns **`True`** on success.
 * [`pyboy.tick(10, True)`](https://docs.pyboy.dk/#pyboy.PyBoy.tick) now takes two optional parameters:
     * `n` number of frames to progress
     * `render` whether to render the screen on the last processed frame
@@ -33,6 +34,16 @@ Changelog
 
 Common Issues
 =================
+
+Inverted pyboy.tick()
+----------
+`pyboy.tick()` now returns `True` until the emulation stops. This used to be inverted!
+
+```python
+>>> while not pyboy.tick(): # This will exit after first tick! Drop the 'not'!
+...     pass
+True
+```
 
 openai_gym
 ----------
