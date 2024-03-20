@@ -45,6 +45,19 @@ Inverted pyboy.tick()
 True
 ```
 
+No attribute 'readonly'
+-----------------------
+**Because of a bug in v2.0.0, it's required to `pip install pillow` too.** This will be fixed as fast as possible, [pending response from PyPi](https://github.com/pypi/support/issues/3757) 
+
+```
+AttributeError: 'NoneType' object has no attribute 'readonly'
+AttributeError: 'NoneType' object has no attribute 'readonly'
+Exception ignored in: 'pyboy.pyboy.PyBoy._post_tick'
+Traceback (most recent call last):
+  File ".../pyboy/__main__.py", line 167, in main
+    while pyboy._tick(render):
+```
+
 openai_gym
 ----------
 ```python
