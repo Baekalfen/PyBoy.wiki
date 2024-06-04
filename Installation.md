@@ -133,6 +133,8 @@ Building from Source
 ====================
 If you want to build from source, follow the instructions above for your platform, but don't do `pip install pyboy`. If PyBoy is already installed, make sure to uninstall it with `pip uninstall pyboy`. Run the uninstall more than once, to make sure you don't have multiple versions installed.
 
+A part of the build process will create the custom boot ROM and default example ROM. For this, you'll need to [install RGBDS]( https://rgbds.gbdev.io/install)
+
 Then type the following lines in your terminal.
 
     > python3 -m pip install -r requirements.txt
