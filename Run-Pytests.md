@@ -14,7 +14,7 @@ Make sure to [build PyBoy from source](https://github.com/Baekalfen/PyBoy/wiki/I
 python3 -m pytest tests/ -n auto -v
 ```
 
-Note: `-n auto` and `-v` are optional. They make the tests run with 4 CPU cores and with verbose logging.
+Note: `-n auto` and `-v` are optional. They make the tests run with all CPU cores and with verbose logging.
 
 You can also verify the doctests by running `make clean` and pointing `pytest` to the `pyboy/` directory:
 
