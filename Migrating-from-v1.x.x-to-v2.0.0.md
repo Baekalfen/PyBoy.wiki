@@ -47,8 +47,9 @@ True
 
 No attribute 'readonly'
 -----------------------
-**Because of a bug in v2.0.0, it's required to `pip install pillow` too.** This will be fixed as fast as possible, [pending response from PyPi](https://github.com/pypi/support/issues/3757) 
+**This has been fixed since v2.0.1!**
 
+Because of a bug in v2.0.0, it was required to `pip install pillow` too.
 ```
 AttributeError: 'NoneType' object has no attribute 'readonly'
 AttributeError: 'NoneType' object has no attribute 'readonly'
