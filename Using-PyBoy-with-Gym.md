@@ -4,7 +4,7 @@ To install the requirements, run: `pip install pyboy numpy gymnasium`.
 
 Thanks to [Nicole Faye](https://github.com/NicoleFaye/) for providing the basis for this sample code. If you have questions or improvements to the code, come and tell us on Discord.
 
-[![Discord](https://img.shields.io/discord/584149554132418570?style=for-the-badge&logo=Discord&label=PyBoy)](https://discord.gg/Zrf2nyH)
+[![Discord](https://img.shields.io/discord/584149554132418570?style=for-the-badge&logo=Discord&label=PyBoy)](https://discord.gg/wUbag3KNqQ)
 
 ```python
 # Adopted from https://github.com/NicoleFaye/PyBoy/blob/rl-test/PokemonPinballEnv.py

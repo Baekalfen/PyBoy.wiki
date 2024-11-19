@@ -12,7 +12,7 @@ Introduction
 ============
 *It should be noted that the emulator is still under development. Even though games might work flawlessly now, be warned that saved games may be lost without any notice.*
 
-**Note:** If you have any problems, please feel free to let us know or [ask for help on Discord](https://discord.gg/Zrf2nyH)! We try our best to keep the instructions up-to-date, but if something seems wrong or outdated please let us know.
+**Note:** If you have any problems, please feel free to let us know or [ask for help on Discord](https://discord.gg/wUbag3KNqQ)! We try our best to keep the instructions up-to-date, but if something seems wrong or outdated please let us know.
 
 
 macOS
