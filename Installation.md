@@ -145,3 +145,5 @@ You can also install PyBoy as a package on your system, so you can include it in
     > python3 -m pip install .
 
 If pyboy is running slowly after the line above, make sure to navigate to a different directory than the PyBoy source code. Your system might select the non-compiled version of `pyboy` in the directory over the compiled version installed on the system.
+
+When you change the code, you'll have to run `make build` or `python3 -m pip install .` again. Sometimes, it's necessary run `make clean` to clear any files compiled on older code.
