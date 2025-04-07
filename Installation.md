@@ -135,6 +135,8 @@ If you want to build from source, follow the instructions above for your platfor
 
 A part of the build process will create the custom boot ROM and default example ROM. For this, you'll need to [install RGBDS]( https://rgbds.gbdev.io/install)
 
+Cython will also require a compiler on your system. See [Installing Cython](https://cython.readthedocs.io/en/stable/src/quickstart/install.html).
+
 Then type the following lines in your terminal.
 
     > python3 -m pip install -r requirements.txt
