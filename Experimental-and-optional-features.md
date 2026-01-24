@@ -40,7 +40,7 @@ The installations instructions here, will be sparse, as they are mostly for the 
 
 1. `SDL2` : Covered by the default installation.
 2. `OpenGL` : Install OpenGL, FreeGLUT and OpenAL-soft through the system's package manager. Install `pyopengl` and optionally `pyopengl-accelerate` through pip.
-3. `GLFW` : Install GLFW and OpenAL-soft through the system's package manager. Install `glfw` and `PyOpenAL` through pip.
+3. `GLFW` : Install GLFW and OpenAL-soft through the system's package manager. Install `glfw` and `PyOpenAL` through pip. On macOS, it might be necessary to set this: `export DYLD_LIBRARY_PATH="/opt/homebrew/opt/openal-soft/lib"`
 4. `null` : No installation required. Doesn't show anything on the screen.
 
 The "window" can be chosen via the arguments supplied to Python. For example:
