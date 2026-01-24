@@ -2,11 +2,18 @@ You can always run `pyboy --help` to find an overview of available features and 
 
 ```sh
 $ python -m pyboy --help
-usage: __main__.py [-h] [-b BOOTROM_FILE] [--log-level {ERROR,WARNING,INFO,DEBUG,DISABLE}]
-                   [--color-palette COLOR_PALETTE] [--cgb-color-palette CGB_COLOR_PALETTE] [-l [LOADSTATE]]
-                   [-w {SDL2,OpenGL,null}] [-s SCALE] [--sound] [--no-renderer] [--dmg | --cgb] [-d]
-                   [--no-input] [--autopause] [--record-input] [--rewind] [--breakpoints BREAKPOINTS]
-                   ROM
+usage: python3.14 -m pyboy [-h] [-b BOOTROM] [--no-input]
+                           [--log-level {CRITICAL,ERROR,WARNING,INFO,DEBUG}]
+                           [--color-palette COLOR_PALETTE]
+                           [--cgb-color-palette CGB_COLOR_PALETTE] [-l [LOADSTATE]]
+                           [-w {SDL2,OpenGL,GLFW,null}] [-s SCALE] [--no-renderer]
+                           [--gameshark GAMESHARK] [--dmg | --cgb]
+                           [--no-sound-emulation] [--sound |
+                           --sound-volume SOUND_VOLUME]
+                           [--sound-sample-rate SOUND_SAMPLE_RATE] [--title-status]
+                           [-d] [--autopause] [--record-input] [--rewind]
+                           [--breakpoints BREAKPOINTS]
+                           ROM
 
 PyBoy -- Game Boy emulator written in Python
 
@@ -32,8 +39,9 @@ PyBoy is bundled with several window implementations. The recommended is `SDL2`,
 The installations instructions here, will be sparse, as they are mostly for the technically interested.
 
 1. `SDL2` : Covered by the default installation.
-2. `OpenGL` : Install OpenGL and FreeGLUT through the system's package manager. Install `pyopengl` and optionally `pyopengl-accelerate` through pip.
-3. `null` : No installation required. Doesn't show anything on the screen.
+2. `OpenGL` : Install OpenGL, FreeGLUT and OpenAL-soft through the system's package manager. Install `pyopengl` and optionally `pyopengl-accelerate` through pip.
+3. `GLFW` : Install GLFW and OpenAL-soft through the system's package manager. Install `glfw` and `PyOpenAL` through pip.
+4. `null` : No installation required. Doesn't show anything on the screen.
 
 The "window" can be chosen via the arguments supplied to Python. For example:
 
