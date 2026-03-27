@@ -54,7 +54,7 @@ You're now ready to play some games! Continue to [Starting PyBoy](#starting-pybo
 Windows (64-bit)
 ===================================================
 
-First of you need to install Python 3. Follow the link "Latest Python 3 Release - Python 3.x.x", and install it: [Python 3](https://www.python.org/downloads/windows/). At the time of writing, this is 3.12.0.
+First of you need to install Python 3. Follow the link "Latest Python 3 Release - Python 3.x.x", and install it: [Python 3](https://www.python.org/downloads/windows/). At the time of writing, this is 3.14.3.
 
 Open a PowerShell and simply install from PyPi:
 
@@ -67,9 +67,9 @@ You're now ready to play some games! Continue to [Starting PyBoy](#starting-pybo
 Building from Source on Windows
 -------------------------------
 
-If you have to build from source, you will need to install the "Visual Studio Build Tools" with the "C++ build tools".
+If you want to build PyBoy from source, you will need to install the "Build Tools for Visual Studio" from [Microsoft](https://visualstudio.microsoft.com/downloads). The downloaded `.exe` will run a program called "Visual Studio Installer" that allows you to install or uninstall various components of Visual Studio. Run it and make sure to check the box for "Desktop development with C++."
 
-The installer can be found at https://visualstudio.microsoft.com/downloads/ under "Tools for Visual Studio 2019." When run, it will install a program onto your computer called "Visual Studio Installer" that allows you to install or uninstall various components of Visual Studio. Run it and make sure to check the box for "C++ build tools."
+After this is done, install the requirements and build as usual (`python setup.py build_ext [-i]`).
 
 Windows Subsystem for Linux
 ---------------------------
