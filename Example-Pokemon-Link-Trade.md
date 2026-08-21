@@ -1,5 +1,5 @@
-Example: Pokemon Gen 1 Link Trade
-=================================
+Example: Pokemon Gen 1 Link Trade (Experimental)
+================================================
 
 The link-trade example runs two PyBoy instances connected through a shared-memory
 Game Boy serial cable. It prepares both games with a party, enters the Cable
@@ -30,14 +30,14 @@ The script is available in the
 <table>
   <tbody>
     <tr>
-      <td align="center">Initiating the Cable Club connection</td>
+      <td align="center">Cable Club</td>
       <td align="center">Trading menu</td>
       <td align="center">Pokémon transfer</td>
     </tr>
     <tr>
       <td align="center"><img src="PokemonLinkTrade-connection.png" width="240"></td>
       <td align="center"><img src="PokemonLinkTrade-trading-menu.png" width="240"></td>
-      <td align="center"><img src="PokemonLinkTrade-transferring.png" width="240"></td>
+      <td align="center"><img src="PokemonLinkTrade.gif" width="240"></td>
     </tr>
   </tbody>
 </table>
