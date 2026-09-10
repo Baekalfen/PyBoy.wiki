@@ -60,7 +60,7 @@ The hardware details are described in the Pan Docs.
 
 
 
-# Emulation: Link Cable
+# Emulation: Link Cable [Completed]
 ## Introduction
 The current implementation of PyBoy lacks support for the Link Cable, although there is code from an earlier attempt. The Link Cable was a primitive serial connection between two Game Boys. It was used to play against others etc.
 
@@ -127,7 +127,7 @@ There are already examples of other people implementing AIs for console games.
 
 
 
-# Experimental: Debugger
+# Experimental: Debugger [Completed]
 ## Introduction
 To improve functionality on the emulator, we will need good debugging tools. The current code does not have a debugger. Some of the functionality could be a plain memory view, a view with disassembled machine code or improved tools to see call stacks, interrupts, graphics settings, memory scanner and so on.
 
